@@ -101,6 +101,21 @@ if(DEEP_FIND_KADD)
     add_definitions(-DDEEP_FIND_KADD)
 endif()
 
+# PLAN.md A/B switches (asm_study): deep find bucket offset by plain C `&` instead of the BMI1 andn asm;
+# deep find key compare via {1to8} memory broadcast; scalar find result as one 16 B store
+option(DEEP_FIND_PLAIN_AND "deep find: bucket offset (h & bmask) << 4 in C instead of the andn asm" OFF)
+if(DEEP_FIND_PLAIN_AND)
+    add_definitions(-DDEEP_FIND_PLAIN_AND)
+endif()
+option(DEEP_FIND_EMBCAST "deep find pop: key compare with a {1to8} memory-broadcast operand" OFF)
+if(DEEP_FIND_EMBCAST)
+    add_definitions(-DDEEP_FIND_EMBCAST)
+endif()
+option(SCALAR_FIND_RES128 "scalar find (CAS_FIND_COMPRESS_VALUE): one 16 B result store per hit" OFF)
+if(SCALAR_FIND_RES128)
+    add_definitions(-DSCALAR_FIND_RES128)
+endif()
+
 # deep insert push: 1 = the 4 hashes as one 16 B store (built with vmovd/vpinsrd) instead of 4 dword stores
 set(DEEP_INS_PUSH_H128 "" CACHE STRING "deep insert push: 1 = one 16 B store of the 4 hashes")
 if(DEEP_INS_PUSH_H128 STREQUAL "1")

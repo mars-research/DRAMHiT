@@ -990,9 +990,15 @@ class CASHashTable : public BaseHashTable {
     find_batch_impl(kp, vp, collector);
   }
 #endif
-  // 16 B find arguments {key, -, id} (not part of the BaseHashTable interface)
-  void find_batch(const FindArguments &kp, ValuePairs &vp, collector_type *collector) {
+  // 16 B find arguments {key, -, id} (not part of the BaseHashTable interface).
+  // noinline: one out-of-line find_batch per build, so its asm can be extracted and compared
+  // (the scalar path was otherwise inlined into the harness; the deep path was already out of line)
+  __attribute__((noinline)) void find_batch(const FindArguments &kp, ValuePairs &vp, collector_type *collector) {
+#ifdef DEEP_FIND_READABLE
+    find_batch_d_best(kp, vp, collector);  // D_best written out in one body (see find_batch_d_best)
+#else
     find_batch_impl(kp, vp, collector);
+#endif
   }
 
   // The find fast/slow paths, for either argument type (InsertFindArgument, 24 B, or
@@ -1028,11 +1034,17 @@ class CASHashTable : public BaseHashTable {
       // byte offset of a hash's bucket: andn(~bmask) then << 4 (sizeof(KV)) in one asm, so bmask is never
       // needed (only nbmask is live) and the 32-bit index is not copied to another register before the shift
       static_assert(sizeof(KV) == 16, "bucket byte offset = index << 4");
+#ifdef DEEP_FIND_PLAIN_AND
+      // A/B for the andn asm: plain C (h & bmask) << 4, the compiler picks the instructions
+      (void)nbmask;
+      const auto hoff = [bmask](uint32_t h) -> uint64_t { return (uint64_t)(h & bmask) << 4; };
+#else
       const auto hoff = [nbmask](uint32_t h) -> uint64_t {
         uint64_t r;
         __asm__("andnl %2, %1, %k0\n\tshlq $4, %0" : "=&r"(r) : "r"(nbmask), "rm"(h));
         return r;
       };
+#endif
       const char *const htb = reinterpret_cast<const char *>(this->hashtable);  // static member: one register
       // the entry's bucket as a byte offset (hash read straight from the entry by andn)
       const auto boff = [&hoff](const FQE *x) -> uint64_t { return hoff(x->hash); };
@@ -1075,14 +1087,37 @@ class CASHashTable : public BaseHashTable {
 #pragma GCC unroll 4
         for (uint32_t k = 0; k < 4; k++) {
           for (;;) {  // until this entry completes (hit or not found)
+#if !defined(DEEP_NO_POP_T0) && !defined(DEEP_PUSH_T0)
+            // (asm_study timing experiments: DEEP_NO_POP_T0 drops this L2 -> L1 prefetch; DEEP_PUSH_T0 moves it
+            // to the push, which then prefetches straight to L1)
             __builtin_prefetch(htb + boff(&FQ((tail + PREFETCH_FIND_NEXT_DISTANCE * E) & fq_mask)), false, 3);
+#endif
             FQE *const e = &FQ(tail);
             tail = (tail + E) & fq_mask;
             const char *const bkt = htb + boff(e);
             const __m512i line = _mm512_load_si512(bkt);
+#if defined(DEEP_FIND_EMBCAST) && defined(DEEP_EMBCAST_FLAG)
+            // {1to8} compare + kortestb in one asm; the branch uses the ZF output, so the mask never
+            // has to be tested (and kept) in a GPR
+            __mmask8 hit;
+            const bool any_hit = cmp_key_bcast_nz(line, &e->key, hit);
+#elif defined(DEEP_FIND_EMBCAST)
+            // compare against the entry's key as a {1to8} memory-broadcast operand (no vpbroadcastq)
+            const __mmask8 hit = cmp_key_bcast(line, &e->key);
+            const bool any_hit = hit;
+#else
             const __mmask8 hit = _mm512_mask_cmpeq_epu64_mask(KEYMSK, line, bcast_key(e));
-            if (hit) [[likely]] {
+            const bool any_hit = hit;
+#endif
+            if (any_hit) [[likely]] {
               // {key_id, value}: the value is the lane after the key
+#ifdef DEEP_VAL_LOAD
+              // asm_study: the value from the cache line (in L1: it was just loaded) instead of from the zmm:
+              // kmovb + tzcnt + vpinsrq m64 instead of kaddb + vpcompressq + vpunpcklqdq
+              const uint32_t lane = _tzcnt_u32((uint32_t)hit);
+              const __m128i r = _mm_insert_epi64(_mm_cvtsi32_si128((int)e->key_id),
+                                                 *reinterpret_cast<const long long *>(bkt + lane * 8 + 8), 1);
+#else
 #ifdef DEEP_FIND_KADD
               // hit << 1 as hit + hit: kaddb (port 0) instead of kshiftlb (port 5); asm, as gcc folds
               // _kadd_mask8(hit, hit) back into kshiftlb
@@ -1094,6 +1129,7 @@ class CASHashTable : public BaseHashTable {
               const __m128i r = _mm_unpacklo_epi64(
                   _mm_cvtsi32_si128((int)e->key_id),
                   _mm512_castsi512_si128(_mm512_maskz_compress_epi64(vlane, line)));
+#endif  // DEEP_VAL_LOAD
 #ifdef DEEP_FIND_RES128
               // one 16 B store per hit, straight into the results (no lane insert, no found mask)
               _mm_storeu_si128(reinterpret_cast<__m128i *>(vp_result), r);
@@ -1143,7 +1179,12 @@ class CASHashTable : public BaseHashTable {
 #pragma GCC unroll 4
         for (int j = 0; j < 4; j++) {
           hh[j] = (uint32_t)_mm_crc32_u64(0xffffffff, dp[j].key);
+#if defined(DEEP_PUSH_T0) || defined(DEEP_PUSH_T0_KEEP)
+          // asm_study: straight to L1 (DEEP_PUSH_T0 also drops the pop-time prefetch, _KEEP keeps it)
+          __builtin_prefetch(htb + hoff(hh[j]), false, 3);
+#else
           __builtin_prefetch(htb + hoff(hh[j]), false, 1);  // = prefetch_read, local base
+#endif
 #ifndef UNIFORM_HT_SUPPORT
           hh[j] &= bmask;  // linear probing keeps the bucket index itself
 #endif
@@ -1264,13 +1305,22 @@ class CASHashTable : public BaseHashTable {
 #else
           const __mmask8 value_lanes = (__mmask8)(key_cmp << 1);
 #endif
+#ifdef SCALAR_FIND_RES128
+          // {key_id, value} assembled in an xmm and written with one 16 B store
+          _mm_storeu_si128(reinterpret_cast<__m128i *>(vp_result),
+                           _mm_unpacklo_epi64(_mm_cvtsi32_si128((int)q->key_id),
+                                              _mm512_castsi512_si128(
+                                                  _mm512_maskz_compress_epi64(value_lanes, cacheline))));
+#else
           vp_result->value = _mm_cvtsi128_si64(_mm512_castsi512_si128(
               _mm512_maskz_compress_epi64(value_lanes, cacheline)));
+          vp_result->id = q->key_id;
+#endif
 #else
           __mmask8 offset = _bit_scan_forward(key_cmp);
           vp_result->value = bucket[(offset + 1)];
-#endif
           vp_result->id = q->key_id;
+#endif
           vp_result++;
         } else {
           __mmask8 ept_cmp =
@@ -1404,6 +1454,182 @@ class CASHashTable : public BaseHashTable {
       }
     }
   }  // end unrolled
+
+#ifdef DEEP_FIND_READABLE
+#if !(defined(DEEP_VECTORIZATION) && defined(CAS_FIND_QUEUE16) && defined(DEEP_FIND_RES128) && \
+      defined(DEEP_FIND_KADD) && defined(UNIFORM_HT_SUPPORT)) ||                               \
+    defined(DEEP_FIND_PLAIN_AND) || defined(DEEP_FIND_EMBCAST) || defined(CALC_STATS)
+#error "DEEP_FIND_READABLE is the D_best configuration written out; build it with D_best's flags"
+#endif
+  // =============================================================================================
+  // find_batch for 16 B FindArguments, D_best written out in one body.
+  //
+  // Same algorithm and the same machine code as find_batch_impl's DEEP_VECTORIZATION path with
+  // DEEP_FIND_RES128, DEEP_FIND_KADD, the andn asm and UNIFORM_HT_SUPPORT (asm_study build D_best).
+  //
+  // Data structures
+  //   table   buckets of 64 B = one cache line = 4 KV pairs {key, value}; keys in the even
+  //           qwords, values in the odd ones. A key lives in bucket (hash & bucket mask).
+  //   ring    the find queue: a ring of 16 B entries {key, hash, key_id}, kept full. tail/head are
+  //           byte offsets into it (an entry is ring + offset, no index scaling).
+  //   prefetches: each bucket is prefetched twice. When a key is queued (push): prefetcht2,
+  //           DRAM -> L2. PREFETCH_FIND_NEXT_DISTANCE entries before it is popped: prefetcht0,
+  //           L2 -> L1. So the pop's load of the bucket normally hits L1.
+  //
+  // One step = 4 arguments:
+  //   pop   complete 4 finds from the tail of the ring. Per entry: load its bucket, compare the
+  //         4 keys with the entry's key.
+  //           hit       -> write the 16 B result {key_id, value}.
+  //           empty key -> not found.
+  //           otherwise -> the bucket is full and the key is elsewhere: re-queue the entry at the
+  //                        head with the next probe's hash, and pop the next entry instead.
+  //   push  hash the next 4 arguments, prefetch their buckets, append them to the ring.
+  // 4 completions free 4 slots and 4 pushes fill them, so the ring stays full.
+  // =============================================================================================
+  inline __attribute__((always_inline)) void find_batch_d_best(FindArguments args, ValuePairs &vp,
+                                                               collector_type *collector) {
+    static_assert(sizeof(FQE) == 16 && offsetof(FQE, hash) == 8 && offsetof(FQE, key_id) == 12,
+                  "16 B ring entry {key, hash, key_id}");
+    static_assert(sizeof(FindArgument) == 16 && offsetof(FindArgument, id) == 12,
+                  "a FindArgument {key, -, id} has the ring entry's layout");
+    static_assert(sizeof(FindResult) == 16 && offsetof(FindResult, value) == 8, "16 B result {id, value}");
+    static_assert(sizeof(KV) == 16, "bucket byte offset = bucket index * 16");
+    constexpr uint64_t ENTRY = 16;  // bytes per ring entry
+
+    const bool ring_full = ((this->find_head - this->find_tail) & FIND_QUEUE_SZ_MASK) >= (find_queue_sz - 1);
+    if (ring_full) [[likely]] {
+      // ---- the ring ----
+      char *const ring = reinterpret_cast<char *>(this->find_queue);
+      const uint64_t ring_mask = (uint64_t)this->find_queue_sz * ENTRY - 1;  // ring bytes - 1 (a power of 2)
+      uint64_t tail = (uint64_t)this->find_tail * ENTRY;  // next entry to pop
+      uint64_t head = (uint64_t)this->find_head * ENTRY;  // next free slot
+      const auto entry_at = [ring](uint64_t offset) -> FQE & { return *reinterpret_cast<FQE *>(ring + offset); };
+
+      // ---- the results ----
+      FindResult *result = vp.second;  // next 16 B result slot
+      uint32_t not_found = 0;
+
+      // ---- the table ----
+      const char *const table = reinterpret_cast<const char *>(this->hashtable);
+      const uint32_t not_bucket_mask = ~(uint32_t)HT_BUCKET_MASK;
+      // Byte offset of a hash's bucket: (hash & bucket_mask) * 16, written as andn + shl.
+      // Why asm: in C, gcc copies the mask register before every `and`; andn has a separate
+      // destination, and doing the shift in the same asm keeps the index in that register.
+      // "rm": the hash can be read straight from a ring entry.
+      const auto bucket_offset = [not_bucket_mask](uint32_t hash) -> uint64_t {
+        uint64_t offset;
+        __asm__("andnl %2, %1, %k0\n\tshlq $4, %0" : "=&r"(offset) : "r"(not_bucket_mask), "rm"(hash));
+        return offset;
+      };
+      // The entry's key in all 8 qwords, broadcast straight from memory (one load uop).
+      // Why asm: with _mm512_set1_epi64 gcc loads the key into a GPR first.
+      const auto broadcast_key = [](const FQE &entry) -> __m512i {
+        __m512i keys;
+        __asm__("vpbroadcastq %1, %0" : "=v"(keys) : "m"(entry.key));
+        return keys;
+      };
+      // mask << 1 as mask + mask (kaddb). Why asm: gcc turns _kadd_mask8(m, m) back into kshiftlb.
+      const auto mask_shift_left_1 = [](__mmask8 mask) -> __mmask8 {
+        __mmask8 shifted;
+        __asm__("kaddb %1, %1, %0" : "=k"(shifted) : "k"(mask));
+        return shifted;
+      };
+
+      const __m512i zero = _mm512_setzero_si512();
+      FindArgument *arg = args.data();
+      // batch_len is a multiple of 4 (checked in the constructor); only a caller's short final
+      // batch leaves 1-3 arguments, handled one by one after the loop
+      FindArgument *const steps_end = arg + (args.size() & ~(size_t)3);
+
+      for (; arg != steps_end; arg += 4) {
+        // ===== pop: complete 4 finds =====
+#pragma GCC unroll 4
+        for (uint32_t k = 0; k < 4; k++) {
+          for (;;) {  // pop entries until one completes (hit or not found)
+            // second prefetch, L2 -> L1, for the entry PREFETCH_FIND_NEXT_DISTANCE slots behind this one
+            const FQE &ahead = entry_at((tail + PREFETCH_FIND_NEXT_DISTANCE * ENTRY) & ring_mask);
+            __builtin_prefetch(table + bucket_offset(ahead.hash), false, 3);
+
+            FQE &entry = entry_at(tail);
+            tail = (tail + ENTRY) & ring_mask;
+            const char *const bucket = table + bucket_offset(entry.hash);
+            const __m512i line = _mm512_load_si512(bucket);  // {key0, value0, ..., key3, value3}
+            // which key slot holds the key (KEYMSK = the even qwords)
+            const __mmask8 key_hit = _mm512_mask_cmpeq_epu64_mask(KEYMSK, line, broadcast_key(entry));
+
+            if (key_hit) [[likely]] {
+              // the value is the qword after the matching key: compress that lane down to lane 0,
+              // pair it with the key_id, and write the 16 B result {key_id, value}
+              const __mmask8 value_lane = mask_shift_left_1(key_hit);
+              const __m128i value = _mm512_castsi512_si128(_mm512_maskz_compress_epi64(value_lane, line));
+              const __m128i id_value = _mm_unpacklo_epi64(_mm_cvtsi32_si128((int)entry.key_id), value);
+              _mm_storeu_si128(reinterpret_cast<__m128i *>(result), id_value);
+              result++;
+              break;
+            }
+            if (_mm512_mask_cmpeq_epu64_mask(KEYMSK, line, zero)) {  // an empty key slot: the key is absent
+              not_found++;
+              break;
+            }
+            // The bucket is full and does not hold the key: probe the next bucket (uniform probing:
+            // next hash = crc32 of this one). Prefetch it (DRAM -> L2) and re-queue the entry at the
+            // head with the new hash: one 16 B load of the entry, replace dword 2 (the hash), one store.
+            const uint32_t next_hash = (uint32_t)_mm_crc32_u64(0xffffffff, (uint64_t)entry.hash);
+            __builtin_prefetch(table + bucket_offset(next_hash), false, 1);
+            const __m128i requeued =
+                _mm_insert_epi32(_mm_loadu_si128(reinterpret_cast<const __m128i *>(&entry)), (int)next_hash, 2);
+            _mm_storeu_si128(reinterpret_cast<__m128i *>(&entry_at(head)), requeued);
+            head = (head + ENTRY) & ring_mask;
+          }
+        }
+
+        // ===== push: queue the next 4 arguments =====
+        uint32_t hash[4];
+#pragma GCC unroll 4
+        for (int j = 0; j < 4; j++) {
+          hash[j] = (uint32_t)_mm_crc32_u64(0xffffffff, arg[j].key);
+          __builtin_prefetch(table + bucket_offset(hash[j]), false, 1);  // first prefetch, DRAM -> L2
+        }
+        // A FindArgument {key, -, id} already has the ring entry's layout: copy the 4 of them as
+        // one 64 B block, then write the 4 hashes into it (4 dword stores; cheaper than building
+        // the hashes into the vector).
+        const __m512i block = _mm512_loadu_si512(arg);
+        if (head + 4 * ENTRY <= ring_mask + 1) [[likely]] {
+          _mm512_storeu_si512(&entry_at(head), block);
+#pragma GCC unroll 4
+          for (int j = 0; j < 4; j++) entry_at(head + j * ENTRY).hash = hash[j];
+        } else {
+          // The block would run past the end of the ring: insert the hashes (dword 4j+2 of
+          // entry j), store the part that fits at head and the rest at the start of the ring.
+          // The second store's address lies before the ring by `room` bytes; those lanes are
+          // masked off (AVX-512 masked stores do not fault on masked lanes).
+          const __m512i with_hashes = _mm512_mask_expand_epi32(
+              block, 0x4444, _mm512_castsi128_si512(_mm_set_epi32(hash[3], hash[2], hash[1], hash[0])));
+          const uint64_t room = ring_mask + 1 - head;  // 16, 32 or 48 bytes
+          const __mmask16 fits = (__mmask16)((1u << (room / 4)) - 1);
+          _mm512_mask_storeu_epi32(&entry_at(head), fits, with_hashes);
+          _mm512_mask_storeu_epi32(ring - room, (__mmask16)~fits, with_hashes);
+        }
+        head = (head + 4 * ENTRY) & ring_mask;
+      }
+
+      this->find_tail = tail / ENTRY;
+      this->find_head = head / ENTRY;
+      vp.first += (steps_end - args.data()) - not_found;
+      // 1-3 leftover arguments: the generic one-at-a-time path
+      for (FindArgument *const end = args.data() + args.size(); arg != end; ++arg) {
+        pop_find_queue(vp, collector);
+        add_to_find_queue_t(arg, collector);
+      }
+    } else [[unlikely]] {
+      // the ring is not full yet (the first batches): one argument at a time
+      for (auto &data : args) {
+        if (get_find_queue_sz() >= FIND_QUEUE_SZ_MASK) pop_find_queue(vp, collector);
+        add_to_find_queue_t(&data, collector);
+      }
+    }
+  }
+#endif  // DEEP_FIND_READABLE
 
 #endif
 
@@ -1773,7 +1999,7 @@ class CASHashTable : public BaseHashTable {
 #endif
   }
 
-#ifdef CAS_FIND_EMBCAST
+#if defined(CAS_FIND_EMBCAST) || defined(DEEP_FIND_EMBCAST)
   // vpcmpequq against the key as a {1to8} memory-broadcast operand. gcc does not
   // fold _mm512_set1_epi64(*key) into the compare by itself: it keeps the key in
   // a GPR + vpbroadcastq, or emits a separate broadcast load.
@@ -1784,6 +2010,15 @@ class CASHashTable : public BaseHashTable {
             : "=k"(k)
             : "v"(line), "m"(*key), "Yk"(km));
     return k;
+  }
+  // same compare, plus kortestb inside the asm; returns "any lane hit" as a flag output (=@ccnz)
+  static inline bool cmp_key_bcast_nz(__m512i line, const uint64_t *key, __mmask8 &k) {
+    bool nz;
+    const __mmask8 km = KEYMSK;
+    __asm__("vpcmpequq %3%{1to8%}, %2, %0%{%4%}\n\tkortestb %0, %0"
+            : "=k"(k), "=@ccnz"(nz)
+            : "v"(line), "m"(*key), "Yk"(km));
+    return nz;
   }
 #endif
 

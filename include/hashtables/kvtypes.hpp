@@ -2,6 +2,10 @@
 #define __KV_TYPES_HPP__
 
 #include <immintrin.h>
+#if defined(__clang__) && !defined(_bit_scan_forward)
+// gcc-only intrinsic (ia32intrin.h); same result for the non-zero masks it is used on
+#define _bit_scan_forward(x) __builtin_ctz(x)
+#endif
 #include <plog/Log.h>
 #include <assert.h>
 #include <cassert>
