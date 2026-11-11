@@ -172,7 +172,13 @@ class CASHashTable : public BaseHashTable {
     this->insert_queue =
         (KVQ *)(aligned_alloc(64, insert_queue_sz * sizeof(KVQ)));
 #endif
+#ifdef DEEP_FIND_READABLE
+    // find_batch_d_best walks the ring with pointers and wraps them by clearing one address bit: the ring
+    // must be aligned to twice its size (see find_batch_d_best)
+    this->find_queue = (FQE *)(aligned_alloc(2 * find_queue_sz * sizeof(FQE), 2 * find_queue_sz * sizeof(FQE)));
+#else
     this->find_queue = (FQE *)(aligned_alloc(64, find_queue_sz * sizeof(FQE)));
+#endif
     this->FIND_QUEUE_SZ_MASK = this->find_queue_sz - 1;
     this->INSERT_QUEUE_SZ_MASK = this->insert_queue_sz - 1;
 
@@ -1471,7 +1477,9 @@ class CASHashTable : public BaseHashTable {
   //   table   buckets of 64 B = one cache line = 4 KV pairs {key, value}; keys in the even
   //           qwords, values in the odd ones. A key lives in bucket (hash & bucket mask).
   //   ring    the find queue: a ring of 16 B entries {key, hash, key_id}, kept full. tail/head are
-  //           byte offsets into it (an entry is ring + offset, no index scaling).
+  //           pointers to entries. The ring is S bytes and aligned to 2*S, so every entry address has
+  //           bit S clear and the address one past the end (ring + S) has it set: a pointer wraps by
+  //           clearing that bit (pointer & ~S), no base + offset arithmetic.
   //   prefetches: each bucket is prefetched twice. When a key is queued (push): prefetcht2,
   //           DRAM -> L2. PREFETCH_FIND_NEXT_DISTANCE entries before it is popped: prefetcht0,
   //           L2 -> L1. So the pop's load of the bucket normally hits L1.
@@ -1499,11 +1507,13 @@ class CASHashTable : public BaseHashTable {
     const bool ring_full = ((this->find_head - this->find_tail) & FIND_QUEUE_SZ_MASK) >= (find_queue_sz - 1);
     if (ring_full) [[likely]] {
       // ---- the ring ----
-      char *const ring = reinterpret_cast<char *>(this->find_queue);
-      const uint64_t ring_mask = (uint64_t)this->find_queue_sz * ENTRY - 1;  // ring bytes - 1 (a power of 2)
-      uint64_t tail = (uint64_t)this->find_tail * ENTRY;  // next entry to pop
-      uint64_t head = (uint64_t)this->find_head * ENTRY;  // next free slot
-      const auto entry_at = [ring](uint64_t offset) -> FQE & { return *reinterpret_cast<FQE *>(ring + offset); };
+      FQE *const ring = this->find_queue;
+      FQE *const ring_end = ring + this->find_queue_sz;
+      const uintptr_t ring_bytes = (uintptr_t)this->find_queue_sz * ENTRY;  // S: a power of 2
+      // p in [ring, ring + 2S) -> p wrapped into [ring, ring + S)
+      const auto wrap = [ring_bytes](FQE *p) -> FQE * { return reinterpret_cast<FQE *>((uintptr_t)p & ~ring_bytes); };
+      FQE *tail = ring + this->find_tail;  // next entry to pop
+      FQE *head = ring + this->find_head;  // next free slot
 
       // ---- the results ----
       FindResult *result = vp.second;  // next 16 B result slot
@@ -1547,11 +1557,11 @@ class CASHashTable : public BaseHashTable {
         for (uint32_t k = 0; k < 4; k++) {
           for (;;) {  // pop entries until one completes (hit or not found)
             // second prefetch, L2 -> L1, for the entry PREFETCH_FIND_NEXT_DISTANCE slots behind this one
-            const FQE &ahead = entry_at((tail + PREFETCH_FIND_NEXT_DISTANCE * ENTRY) & ring_mask);
+            const FQE &ahead = *wrap(tail + PREFETCH_FIND_NEXT_DISTANCE);
             __builtin_prefetch(table + bucket_offset(ahead.hash), false, 3);
 
-            FQE &entry = entry_at(tail);
-            tail = (tail + ENTRY) & ring_mask;
+            FQE &entry = *tail;
+            tail = wrap(tail + 1);
             const char *const bucket = table + bucket_offset(entry.hash);
             const __m512i line = _mm512_load_si512(bucket);  // {key0, value0, ..., key3, value3}
             // which key slot holds the key (KEYMSK = the even qwords)
@@ -1578,8 +1588,8 @@ class CASHashTable : public BaseHashTable {
             __builtin_prefetch(table + bucket_offset(next_hash), false, 1);
             const __m128i requeued =
                 _mm_insert_epi32(_mm_loadu_si128(reinterpret_cast<const __m128i *>(&entry)), (int)next_hash, 2);
-            _mm_storeu_si128(reinterpret_cast<__m128i *>(&entry_at(head)), requeued);
-            head = (head + ENTRY) & ring_mask;
+            _mm_storeu_si128(reinterpret_cast<__m128i *>(head), requeued);
+            head = wrap(head + 1);
           }
         }
 
@@ -1594,10 +1604,10 @@ class CASHashTable : public BaseHashTable {
         // one 64 B block, then write the 4 hashes into it (4 dword stores; cheaper than building
         // the hashes into the vector).
         const __m512i block = _mm512_loadu_si512(arg);
-        if (head + 4 * ENTRY <= ring_mask + 1) [[likely]] {
-          _mm512_storeu_si512(&entry_at(head), block);
+        if (head + 4 <= ring_end) [[likely]] {
+          _mm512_storeu_si512(head, block);
 #pragma GCC unroll 4
-          for (int j = 0; j < 4; j++) entry_at(head + j * ENTRY).hash = hash[j];
+          for (int j = 0; j < 4; j++) head[j].hash = hash[j];
         } else {
           // The block would run past the end of the ring: insert the hashes (dword 4j+2 of
           // entry j), store the part that fits at head and the rest at the start of the ring.
@@ -1605,16 +1615,16 @@ class CASHashTable : public BaseHashTable {
           // masked off (AVX-512 masked stores do not fault on masked lanes).
           const __m512i with_hashes = _mm512_mask_expand_epi32(
               block, 0x4444, _mm512_castsi128_si512(_mm_set_epi32(hash[3], hash[2], hash[1], hash[0])));
-          const uint64_t room = ring_mask + 1 - head;  // 16, 32 or 48 bytes
+          const uint64_t room = (char *)ring_end - (char *)head;  // 16, 32 or 48 bytes
           const __mmask16 fits = (__mmask16)((1u << (room / 4)) - 1);
-          _mm512_mask_storeu_epi32(&entry_at(head), fits, with_hashes);
-          _mm512_mask_storeu_epi32(ring - room, (__mmask16)~fits, with_hashes);
+          _mm512_mask_storeu_epi32(head, fits, with_hashes);
+          _mm512_mask_storeu_epi32((char *)ring - room, (__mmask16)~fits, with_hashes);
         }
-        head = (head + 4 * ENTRY) & ring_mask;
+        head = wrap(head + 4);
       }
 
-      this->find_tail = tail / ENTRY;
-      this->find_head = head / ENTRY;
+      this->find_tail = tail - ring;
+      this->find_head = head - ring;
       vp.first += (steps_end - args.data()) - not_found;
       // 1-3 leftover arguments: the generic one-at-a-time path
       for (FindArgument *const end = args.data() + args.size(); arg != end; ++arg) {
