@@ -1,0 +1,7 @@
+# started on Fri Nov 13 15:34:28 2026
+
+97894476350,,cycles,36336397356,100.00,,
+2614783204,,mem_load_retired.l2_hit,36336365987,100.00,,
+104691556,,mem_load_retired.l2_miss,36336348017,100.00,,
+8801234,,mem_load_retired.fb_hit,36336327288,100.00,,
+2719982949,,sw_prefetch_access.t1_t2,36336302749,100.00,,

@@ -1,0 +1,6 @@
+# started on Fri Nov 13 15:33:20 2026
+
+23581823273,,cycles,8752992111,100.00,,
+15415369250,,exe_activity.bound_on_loads,8752974991,100.00,,
+50138192,,load_hit_prefetch.swpf,8752965359,100.00,,
+1417157,,resource_stalls.sb,8752952115,100.00,,

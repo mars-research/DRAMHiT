@@ -1,0 +1,20 @@
+{
+ "variant": "S_gprshift",
+ "arch": "SKX",
+ "instr_pass": 45,
+ "finds_pass": 0.989,
+ "tp_pass": 11.5,
+ "cyc_find": 11.629,
+ "ports_find": {
+  "0": 6.654,
+  "1": 9.364,
+  "2": 5.056,
+  "3": 6.067,
+  "4": 4.045,
+  "5": 7.078,
+  "6": 7.24,
+  "7": 3.034
+ },
+ "bottleneck": "Issue",
+ "unsupported": []
+}

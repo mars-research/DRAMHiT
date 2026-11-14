@@ -1,0 +1,20 @@
+{
+ "variant": "S_embcast",
+ "arch": "SKX",
+ "instr_pass": 41,
+ "finds_pass": 0.994,
+ "tp_pass": 10.79,
+ "cyc_find": 10.859,
+ "ports_find": {
+  "0": 6.088,
+  "1": 8.001,
+  "2": 5.032,
+  "3": 6.038,
+  "4": 4.025,
+  "5": 6.441,
+  "6": 6.39,
+  "7": 3.019
+ },
+ "bottleneck": "Issue",
+ "unsupported": []
+}

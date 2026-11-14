@@ -1,0 +1,20 @@
+{
+ "variant": "D_embcast",
+ "arch": "SKX",
+ "instr_pass": 126,
+ "finds_pass": 4.042,
+ "tp_pass": 33.0,
+ "cyc_find": 8.164,
+ "ports_find": {
+  "0": 4.948,
+  "1": 7.256,
+  "2": 4.7,
+  "3": 4.7,
+  "4": 2.226,
+  "5": 5.69,
+  "6": 5.113,
+  "7": 1.484
+ },
+ "bottleneck": "Decoder, Issue",
+ "unsupported": []
+}

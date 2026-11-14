@@ -1,26 +1,33 @@
-# Deep vectorization HBM optimization plan
 
+# rewrite
+
+rewrite a new version with deep vectorization. 
+
+This version should be kept simple, and use existing technique that works, aka. 
+
+- store direct address if possible. 
+- use andn instead of and
+- use 128bit store to write fq entry and return result tuple.
+
+However, there are still yet decision that can be explored. 
+for example, 
+
+in order to store result tuple, we need to assemble a 128 bit register
+containing id and value. id must be retrieved from fq entry so a memory ld. 
+and value is already in avx 512 register and in cacheline. the hope here 
+is to somehow make informed decision on what to access.
+
+similar for store reprobe fq entry, you need k, id, hash. 
+we can replace hash with direct address of the bucket in hashtable
+to save dequeue instruction of adding onto hashtable base.
+
+
+# Deep vectorization HBM optimization plan
 
 TODO;
 we need to confirm and investigate the truth value of following 
 hypothesis, and what condition that they hold true, remember
 those are uniform distributions.
-
-
-we need a table of each incremental technique and measure 
-instruciton count on hotpath, and break down asm inst types.
-
- -> Restore the table
-
-
-# concrete, rajeev assginemtn. 
-
-schedule model is probably would be better than gem5.
-
-collect info.
-emulate this specific cpu. 
---- create a faith scheudle ->  reason about scheule -?> binary rewrite
-
 
 
 - clarify vec_ld and ld.
@@ -122,11 +129,3 @@ LLM have much better grasp over assembly, the general instruction that might jus
 - find alternative isntructions to relieve register pressure 
 
 essentially LLM as a compiler optimizaton pass.
-
-
-
-
-
-
-
-

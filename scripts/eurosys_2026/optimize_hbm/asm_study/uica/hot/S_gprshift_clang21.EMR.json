@@ -1,0 +1,24 @@
+{
+ "variant": "S_gprshift_clang21",
+ "arch": "EMR",
+ "instr_pass": 43,
+ "finds_pass": 0.976,
+ "tp_pass": 7.0,
+ "cyc_find": 7.169,
+ "ports_find": {
+  "0": 3.38,
+  "1": 4.158,
+  "2": 3.042,
+  "3": 3.103,
+  "4": 2.54,
+  "5": 5.121,
+  "6": 4.097,
+  "7": 2.54,
+  "8": 2.581,
+  "9": 2.581,
+  "A": 3.072,
+  "B": 3.728
+ },
+ "bottleneck": "Issue, LSD",
+ "unsupported": []
+}

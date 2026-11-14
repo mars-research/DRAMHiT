@@ -1,0 +1,8 @@
+{
+ "bin": "bw.bin",
+ "trc": "bw.trc",
+ "align": 32,
+ "loopHead": "0x0",
+ "skip": 7000,
+ "lines_per_iter": 1
+}

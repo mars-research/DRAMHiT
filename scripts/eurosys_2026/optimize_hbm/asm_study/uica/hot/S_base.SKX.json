@@ -1,0 +1,20 @@
+{
+ "variant": "S_base",
+ "arch": "SKX",
+ "instr_pass": 43,
+ "finds_pass": 0.993,
+ "tp_pass": 11.0,
+ "cyc_find": 11.08,
+ "ports_find": {
+  "0": 5.036,
+  "1": 9.065,
+  "2": 5.036,
+  "3": 6.043,
+  "4": 4.029,
+  "5": 7.051,
+  "6": 7.051,
+  "7": 3.022
+ },
+ "bottleneck": "Issue",
+ "unsupported": []
+}

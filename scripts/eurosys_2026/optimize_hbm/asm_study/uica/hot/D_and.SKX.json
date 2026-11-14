@@ -1,0 +1,20 @@
+{
+ "variant": "D_and",
+ "arch": "SKX",
+ "instr_pass": 142,
+ "finds_pass": 4.051,
+ "tp_pass": 39.0,
+ "cyc_find": 9.627,
+ "ports_find": {
+  "0": 5.48,
+  "1": 6.912,
+  "2": 4.937,
+  "3": 4.937,
+  "4": 2.715,
+  "5": 4.937,
+  "6": 5.628,
+  "7": 1.975
+ },
+ "bottleneck": "Decoder",
+ "unsupported": []
+}

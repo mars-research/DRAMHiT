@@ -1,0 +1,1 @@
+sudo perf record -q -e instructions:upp -c 2000003 -o pebs.data -- <a25 S_base fill 10 command>

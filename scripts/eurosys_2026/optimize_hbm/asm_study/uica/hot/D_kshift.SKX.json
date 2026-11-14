@@ -1,0 +1,20 @@
+{
+ "variant": "D_kshift",
+ "arch": "SKX",
+ "instr_pass": 123,
+ "finds_pass": 4.048,
+ "tp_pass": 32.17,
+ "cyc_find": 7.946,
+ "ports_find": {
+  "0": 5.115,
+  "1": 7.092,
+  "2": 4.693,
+  "3": 4.693,
+  "4": 2.223,
+  "5": 5.046,
+  "6": 4.975,
+  "7": 1.482
+ },
+ "bottleneck": "Issue",
+ "unsupported": []
+}

@@ -130,6 +130,15 @@ WORKLOADS = {
         fill=f, read_factor=(4000 + f // 2) // f, find_queue=128, batch_len=64,
         binary=str(r.OPT / "attempt11" / v / "dramhit")))
        for v in ("dvk", "dvk_r", "dvk_ka", "dvk_rka") for f in (10, 50, 90)},
+    # asm_study: PLAN.md technique A/B builds (asm_study/build_variant.sh -> asm_study/builds/<variant>[_<cc>]);
+    # find phase, queue 128 / batch 64, fill 10/50/90 (as a24)
+    **{f"a25_{p.name}_f{f}": (lambda p=p, f=f: "env KEY_PF_DIST=64 KEY_PF_HINT=t2 " + r.dramhit_cmd(
+        fill=f, read_factor=(4000 + f // 2) // f, find_queue=128, batch_len=64, binary=str(p / "dramhit")))
+       for p in sorted((r.OPT / "asm_study" / "builds").glob("*")) for f in (10, 50, 90)},
+    # asm_study timing experiments: as a25, with the key stream NOT bound to the HBM node (NO_KEY_BIND=1)
+    **{f"a26nk_{p.name}_f{f}": (lambda p=p, f=f: "env NO_KEY_BIND=1 KEY_PF_DIST=64 KEY_PF_HINT=t2 " + r.dramhit_cmd(
+        fill=f, read_factor=(4000 + f // 2) // f, find_queue=128, batch_len=64, binary=str(p / "dramhit")))
+       for p in sorted((r.OPT / "asm_study" / "builds").glob("*")) for f in (10, 50, 90)},
     "a10_q16_q64_b16": lambda: "env KEY_PF_DIST=64 KEY_PF_HINT=t2 " + r.dramhit_cmd(
         fill=10, find_queue=64, batch_len=16, binary=str(r.OPT / "attempt10" / "q16" / "dramhit")),
     # attempt9: 16 B find-queue entries / 4-entry block push+pop; all with the best key prefetch (64 ahead, t2)

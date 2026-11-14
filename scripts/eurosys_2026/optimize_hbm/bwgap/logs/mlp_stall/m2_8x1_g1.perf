@@ -1,0 +1,6 @@
+# started on Fri Nov 13 15:33:18 2026
+
+23655703731,,cycles,8780316923,100.00,,
+24973430562,,uops_issued.any,8780290607,100.00,,
+15513473930,,cycle_activity.stalls_total,8780280675,100.00,,
+7323935078,,cycle_activity.stalls_l2_miss,8780270017,100.00,,

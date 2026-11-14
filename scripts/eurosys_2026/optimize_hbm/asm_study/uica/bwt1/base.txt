@@ -1,0 +1,47 @@
+Execution: 4500 rounds, 63000 instructions (14.00 per round), 41359 cycles in total
+Throughput (in cycles per round, rounds 2251..4499): 8.88
+
+Branches:
+   13  jnz 0xffffffffffffffcd           executed     4500  taken 100.0%
+
+Memory model (2249 rounds in the measured window):
+  ld_L2                       1.000 per round
+  pft1_DRAM                   1.000 per round
+  LBFull_frac                  0.00 of cycles
+  RBFull_frac                  0.72 of cycles
+  RSFull_frac                  0.00 of cycles
+  SBFull_frac                  0.00 of cycles
+  dispatch_blocked_frac        0.96 of cycles
+  fb_full_frac                 0.99 of cycles
+  ld_fb_wait                  94.64 cycles (average)
+  ld_l2q_wait                  0.00 cycles (average)
+  ld_latency                  21.71 cycles (average)
+  pft1_fb_wait               105.56 cycles (average)
+  pft1_l2q_wait                0.00 cycles (average)
+
+Final registers: rax=0x5185280, rbx=0x40bb38, rcx=0x18256c, rdx=0x54f0700, rsi=0x3fffff, rdi=0x7e5524400000, rbp=0x7e5544dfee50, r8=0xdeadbef6, r9=0x400000, r10=0x1825ab, r11=0x40, r12=0xbf58476d1ce4e5b9, r13=0x40, r14=0x94d049bb133111eb, r15=0x3b3b3b3b3b29916c
+
+Uops per round (rounds 2251..4499):
+M - Macro-fused with previous instruction
+
+┌───────────────────────┬────────┬───────┬───────────────────────────────────────────────────────────────────────────────────────────────────────────┬───────┐
+│ MITE   MS   DSB   LSD │ Issued │ Exec. │ Port 0   Port 1   Port 2   Port 3   Port 4   Port 5   Port 6   Port 7   Port 8   Port 9   Port A   Port B │ Notes │
+├───────────────────────┼────────┼───────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┼───────┤
+│                    1  │   1    │   1   │  0.01                                         0.44     0.02                                         0.53  │       │ ]8;;https://www.uops.info/html-instr/LEA_B_I_D8_R64.htmllea r10, ptr [r13+rcx*1]]8;;
+│                    1  │   1    │       │                                                                                                           │       │ ]8;;https://www.uops.info/html-instr/MOV_89_R64_R64.htmlmov rax, r8]8;;
+│                    1  │   1    │       │                                                                                                           │       │ ]8;;https://www.uops.info/html-instr/MOV_89_R64_R64.htmlmov rdx, r8]8;;
+│                    1  │   1    │   1   │            1                                                                                              │       │ ]8;;https://www.uops.info/html-instr/CRC32_R64_R64.htmlcrc32 rax, rcx]8;;
+│                    1  │   1    │   1   │            1                                                                                              │       │ ]8;;https://www.uops.info/html-instr/CRC32_R64_R64.htmlcrc32 rdx, r10]8;;
+│                    1  │   1    │   1   │  0.06     0.02                                0.35     0.12                                         0.45  │       │ ]8;;https://www.uops.info/html-instr/AND_21_R64_R64.htmland rdx, rsi]8;;
+│                    1  │   1    │   1   │  0.07     0.01                                0.45     0.08                                         0.39  │       │ ]8;;https://www.uops.info/html-instr/AND_21_R64_R64.htmland rax, rsi]8;;
+│                    1  │   1    │   1   │  0.48                                                  0.52                                               │       │ ]8;;https://www.uops.info/html-instr/SHL_R64_I8.htmlshl rdx, 0x6]8;;
+│                    1  │   1    │   1   │  0.52                                                  0.48                                               │       │ ]8;;https://www.uops.info/html-instr/SHL_R64_I8.htmlshl rax, 0x6]8;;
+│                    1  │   1    │       │                                                                                                           │       │ ]8;;https://www.uops.info/html-instr/INC_R64.htmlinc rcx]8;;
+│                    1  │   1    │   1   │                    0.53     0.33                                                           0.14           │       │ ]8;;https://www.uops.info/html-instr/ADD_R64_M64.htmladd r15, qword ptr [rdi+rax*1]]8;;
+│                    1  │   1    │   1   │                    0.44     0.39                                                           0.17           │       │ ]8;;https://www.uops.info/html-instr/PREFETCHT1_M512.htmlprefetcht1 zmmword ptr [rdi+rdx*1]]8;;
+│                    1  │   1    │   1   │  0.47                                                  0.53                                               │       │ ]8;;https://www.uops.info/html-instr/CMP_39_R64_R64.htmlcmp r9, rcx]8;;
+│                       │        │       │                                                                                                           │   M   │ ]8;;https://www.uops.info/html-instr/JNZ_Rel8.htmljnz 0xffffffffffffffcd]8;;
+├───────────────────────┼────────┼───────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┼───────┤
+│                   13  │   13   │  10   │  1.61     2.03     0.97     0.72              1.24     1.74                                0.31     1.38  │       │ Total
+└───────────────────────┴────────┴───────┴───────────────────────────────────────────────────────────────────────────────────────────────────────────┴───────┘
+

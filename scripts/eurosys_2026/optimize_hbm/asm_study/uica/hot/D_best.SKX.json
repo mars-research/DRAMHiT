@@ -1,0 +1,20 @@
+{
+ "variant": "D_best",
+ "arch": "SKX",
+ "instr_pass": 123,
+ "finds_pass": 4.035,
+ "tp_pass": 32.17,
+ "cyc_find": 7.973,
+ "ports_find": {
+  "0": 5.133,
+  "1": 7.116,
+  "2": 4.709,
+  "3": 4.709,
+  "4": 2.231,
+  "5": 5.064,
+  "6": 4.992,
+  "7": 1.487
+ },
+ "bottleneck": "Decoder, Issue",
+ "unsupported": []
+}

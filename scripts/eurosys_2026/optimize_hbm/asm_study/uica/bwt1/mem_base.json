@@ -1,0 +1,303 @@
+{
+ "iterations": 2249,
+ "per_iter": {
+  "ld_L2": 1.0,
+  "pft1_DRAM": 1.0
+ },
+ "avg": {
+  "fb_full_frac": 0.9941929279479211,
+  "dispatch_blocked_frac": 0.9599053114366031,
+  "ld_fb_wait": 94.6447309915518,
+  "ld_l2q_wait": 0.0,
+  "ld_latency": 21.712761227212095,
+  "pft1_fb_wait": 105.5584704313028,
+  "pft1_l2q_wait": 0.0,
+  "LBFull_frac": 0.0,
+  "SBFull_frac": 0.0,
+  "RBFull_frac": 0.7199289835774523,
+  "RSFull_frac": 0.0
+ },
+ "window_cycles": [
+  21059,
+  41336
+ ],
+ "TP": 8.88,
+ "execution": {
+  "rounds": 4500,
+  "instructions": 63000,
+  "cycles": 41359,
+  "window_rounds": [
+   2251,
+   4499
+  ],
+  "instructions_per_round": 14.0,
+  "branches": [
+   {
+    "index": 13,
+    "offset": 51,
+    "asm": "jnz 0xffffffffffffffcd",
+    "executed": 4500,
+    "taken": 4499
+   }
+  ],
+  "final_registers": {
+   "rax": 85480064,
+   "rbx": 4242232,
+   "rcx": 1582444,
+   "rdx": 89065216,
+   "rsi": 4194303,
+   "rdi": 138904145494016,
+   "rbp": 138904692846160,
+   "rsp": 138904692845696,
+   "r8": 3735928566,
+   "r9": 4194304,
+   "r10": 1582507,
+   "r11": 64,
+   "r12": 13787848793156543929,
+   "r13": 64,
+   "r14": 10723151780598845931,
+   "r15": 4268070197445366124
+  }
+ },
+ "instructions": [
+  {
+   "index": 0,
+   "offset": 0,
+   "asm": "lea r10, ptr [r13+rcx*1]",
+   "n": 2249,
+   "uops_per_exec": 1.0,
+   "wait_operands": 5.0,
+   "wait_dispatch": 0.6047132058692752,
+   "exec": 2.0,
+   "wait_retire": 331.4393063583815,
+   "fb_blocked": 0.0,
+   "ports": {
+    "0": 0.005335704757670075,
+    "1": 0.0035571365051133837,
+    "5": 0.4406402845709204,
+    "6": 0.01600711427301023,
+    "B": 0.5344597598932859
+   },
+   "mem": {}
+  },
+  {
+   "index": 1,
+   "offset": 5,
+   "asm": "mov rax, r8",
+   "n": 2249,
+   "uops_per_exec": 0.0,
+   "wait_operands": 0.0,
+   "wait_dispatch": 0.0,
+   "exec": 0.0,
+   "wait_retire": 0.0,
+   "fb_blocked": 0.0,
+   "ports": {},
+   "mem": {}
+  },
+  {
+   "index": 2,
+   "offset": 8,
+   "asm": "mov rdx, r8",
+   "n": 2249,
+   "uops_per_exec": 0.0,
+   "wait_operands": 0.0,
+   "wait_dispatch": 0.0,
+   "exec": 0.0,
+   "wait_retire": 0.0,
+   "fb_blocked": 0.0,
+   "ports": {},
+   "mem": {}
+  },
+  {
+   "index": 3,
+   "offset": 11,
+   "asm": "crc32 rax, rcx",
+   "n": 2249,
+   "uops_per_exec": 1.0,
+   "wait_operands": 5.0,
+   "wait_dispatch": 0.48599377501111607,
+   "exec": 3.0,
+   "wait_retire": 330.8990662516674,
+   "fb_blocked": 0.0,
+   "ports": {
+    "1": 1.0
+   },
+   "mem": {}
+  },
+  {
+   "index": 4,
+   "offset": 17,
+   "asm": "crc32 rdx, r10",
+   "n": 2249,
+   "uops_per_exec": 1.0,
+   "wait_operands": 7.252112049799911,
+   "wait_dispatch": 0.004001778568252557,
+   "exec": 3.0,
+   "wait_retire": 329.24677634504224,
+   "fb_blocked": 0.0,
+   "ports": {
+    "1": 1.0
+   },
+   "mem": {}
+  },
+  {
+   "index": 5,
+   "offset": 23,
+   "asm": "and rdx, rsi",
+   "n": 2249,
+   "uops_per_exec": 1.0,
+   "wait_operands": 9.755891507336594,
+   "wait_dispatch": 0.0008892841262783459,
+   "exec": 2.0,
+   "wait_retire": 327.39795464650956,
+   "fb_blocked": 0.0,
+   "ports": {
+    "0": 0.062249888839484215,
+    "1": 0.017341040462427744,
+    "5": 0.3485993775011116,
+    "6": 0.11827478879502001,
+    "B": 0.45353490440195643
+   },
+   "mem": {}
+  },
+  {
+   "index": 6,
+   "offset": 26,
+   "asm": "and rax, rsi",
+   "n": 2249,
+   "uops_per_exec": 1.0,
+   "wait_operands": 7.485993775011116,
+   "wait_dispatch": 0.09159626500666963,
+   "exec": 2.0,
+   "wait_retire": 329.2338817252112,
+   "fb_blocked": 0.0,
+   "ports": {
+    "0": 0.0706980880391285,
+    "1": 0.013783903957314362,
+    "5": 0.447309915518008,
+    "6": 0.08048021342819031,
+    "B": 0.38772787905735884
+   },
+   "mem": {}
+  },
+  {
+   "index": 7,
+   "offset": 29,
+   "asm": "shl rdx, 0x6",
+   "n": 2249,
+   "uops_per_exec": 1.0,
+   "wait_operands": 10.257003112494441,
+   "wait_dispatch": 0.0,
+   "exec": 2.0,
+   "wait_retire": 326.654957759004,
+   "fb_blocked": 0.0,
+   "ports": {
+    "0": 0.48110271231658513,
+    "6": 0.5188972876834148
+   },
+   "mem": {}
+  },
+  {
+   "index": 8,
+   "offset": 33,
+   "asm": "shl rax, 0x6",
+   "n": 2249,
+   "uops_per_exec": 1.0,
+   "wait_operands": 8.577590040017785,
+   "wait_dispatch": 0.044464206313917294,
+   "exec": 2.0,
+   "wait_retire": 328.4219653179191,
+   "fb_blocked": 0.0,
+   "ports": {
+    "0": 0.5188972876834148,
+    "6": 0.48110271231658513
+   },
+   "mem": {}
+  },
+  {
+   "index": 9,
+   "offset": 37,
+   "asm": "inc rcx",
+   "n": 2249,
+   "uops_per_exec": 0.0,
+   "wait_operands": 0.0,
+   "wait_dispatch": 0.0,
+   "exec": 0.0,
+   "wait_retire": 0.0,
+   "fb_blocked": 0.0,
+   "ports": {},
+   "mem": {}
+  },
+  {
+   "index": 10,
+   "offset": 40,
+   "asm": "add r15, qword ptr [rdi+rax*1]",
+   "n": 2249,
+   "uops_per_exec": 1.0,
+   "wait_operands": 9.622054246331704,
+   "wait_dispatch": 94.74166296131614,
+   "exec": 21.712761227212095,
+   "wait_retire": 216.74166296131614,
+   "fb_blocked": 94.6447309915518,
+   "ports": {
+    "2": 0.5304579813250333,
+    "3": 0.3272565584704313,
+    "A": 0.14228546020453534
+   },
+   "mem": {
+    "L2": 1.0
+   }
+  },
+  {
+   "index": 11,
+   "offset": 44,
+   "asm": "prefetcht1 zmmword ptr [rdi+rdx*1]",
+   "n": 2249,
+   "uops_per_exec": 1.0,
+   "wait_operands": 10.382392174299689,
+   "wait_dispatch": 105.67140951534014,
+   "exec": 2.0,
+   "wait_retire": 223.70342374388616,
+   "fb_blocked": 105.5584704313028,
+   "ports": {
+    "2": 0.43886171631836374,
+    "3": 0.3895064473099155,
+    "A": 0.17163183637172078
+   },
+   "mem": {
+    "DRAM": 1.0
+   }
+  },
+  {
+   "index": 12,
+   "offset": 48,
+   "asm": "cmp r9, rcx",
+   "n": 2249,
+   "uops_per_exec": 1.0,
+   "wait_operands": 5.0,
+   "wait_dispatch": 0.5446865273454868,
+   "exec": 2.0,
+   "wait_retire": 331.7536682970209,
+   "fb_blocked": 0.0,
+   "ports": {
+    "0": 0.4735437972432192,
+    "6": 0.5264562027567808
+   },
+   "mem": {}
+  },
+  {
+   "index": 13,
+   "offset": 51,
+   "asm": "jnz 0xffffffffffffffcd",
+   "n": 2249,
+   "uops_per_exec": 0.0,
+   "wait_operands": 0.0,
+   "wait_dispatch": 0.0,
+   "exec": 0.0,
+   "wait_retire": 0.0,
+   "fb_blocked": 0.0,
+   "ports": {},
+   "mem": {}
+  }
+ ]
+}

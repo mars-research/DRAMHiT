@@ -1,0 +1,144 @@
+Throughput (in cycles per iteration): 32.17
+Bottlenecks: Decoder, Issue
+
+The following throughputs could be achieved if the given property were the only bottleneck:
+
+  - Decoder: 38.00
+  - DSB: 20.83
+  - Issue: 32.25
+  - Ports: 23.00
+  - Dependencies: 8.00
+
+J - Block not in DSB due to ]8;;https://www.intel.com/content/dam/support/us/en/documents/processors/mitigations-jump-conditional-code-erratum.pdfJCC erratum]8;;
+M - Macro-fused with previous instruction
+
+┌───────────────────────┬────────┬───────┬───────────────────────────────────────────────────────────────────────┬───────┐
+│ MITE   MS   DSB   LSD │ Issued │ Exec. │ Port 0   Port 1   Port 2   Port 3   Port 4   Port 5   Port 6   Port 7 │ Notes │
+├───────────────────────┼────────┼───────┼───────────────────────────────────────────────────────────────────────┼───────┤
+│              1        │   1    │   1   │                     1                                                 │       │ ]8;;https://www.uops.info/html-instr/VMOVD_XMM_M32.htmlvmovd xmm13, dword ptr [r13+0xc]]8;;
+│              1        │   1    │   1   │                                                1                      │       │ ]8;;https://www.uops.info/html-instr/KADDB_K_K_K.htmlkaddb k6, k4, k4]8;;
+│              2        │   2    │   2   │                                                2                      │       │ ]8;;https://www.uops.info/html-instr/VPCOMPRESSQ_Z_ZMM_K_ZMM.htmlvpcompressq zmm12{k6}{z}, zmm8]8;;
+│              1        │   1    │   1   │                                                1                      │       │ ]8;;https://www.uops.info/html-instr/VPUNPCKLQDQ_XMM_XMM_XMM.htmlvpunpcklqdq xmm14, xmm13, xmm12]8;;
+│              1        │   1    │   2   │                                       1                          1    │       │ ]8;;https://www.uops.info/html-instr/VMOVDQU_M128_XMM.htmlvmovdqu xmmword ptr [r9], xmm14]8;;
+│              1        │   1    │   1   │  0.71                                                  0.29           │       │ ]8;;https://www.uops.info/html-instr/ADD_R64_I8.htmladd r9, 0x10]8;;
+│              1        │   1    │   1   │            1                                                          │       │ ]8;;https://www.uops.info/html-instr/LEA_B_I_R64.htmllea r15, ptr [r8+rax*1]]8;;
+│              1        │   1    │   1   │                              1                                        │       │ ]8;;https://www.uops.info/html-instr/MOV_R32_M32.htmlmov r11d, dword ptr [r15+0x8]]8;;
+│              1        │   1    │   1   │            1                                                          │       │ ]8;;https://www.uops.info/html-instr/ANDN_R32_R32_R32.htmlandn ebx, esi, r11d]8;;
+│              1        │   1    │   1   │  0.71                                                  0.29           │       │ ]8;;https://www.uops.info/html-instr/SHL_R64_I8.htmlshl rbx, 0x4]8;;
+│              1        │   1    │   1   │                     1                                                 │       │ ]8;;https://www.uops.info/html-instr/VMOVDQA64_ZMM_M512.htmlvmovdqa64 zmm15, zmmword ptr [rdi+rbx*1]]8;;
+│              1        │   1    │   1   │                              1                                        │       │ ]8;;https://www.uops.info/html-instr/VPBROADCASTQ_ZMM_M64.htmlvpbroadcastq zmm0, qword ptr [r15]]8;;
+│              1        │   1    │   1   │                                                1                      │       │ ]8;;https://www.uops.info/html-instr/VPCMPUQ_K_K_ZMM_ZMM_I8.htmlvpcmpuq k7{k2}, zmm15, zmm0, 0x0]8;;
+│              1        │   1    │   1   │            1                                                          │       │ ]8;;https://www.uops.info/html-instr/LEA_B_D32_R64.htmllea r12, ptr [rax+0x180]]8;;
+│              1        │   1    │   1   │  0.43                                                  0.57           │       │ ]8;;https://www.uops.info/html-instr/ADD_R64_I8.htmladd rax, 0x10]8;;
+│              1        │   1    │   1   │  0.57                                                  0.43           │       │ ]8;;https://www.uops.info/html-instr/AND_21_R64_R64.htmland r12, r10]8;;
+│              1        │   1    │   1   │  0.43                                                  0.57           │       │ ]8;;https://www.uops.info/html-instr/AND_21_R64_R64.htmland rax, r10]8;;
+│              1        │   2    │   2   │            1        1                                                 │       │ ]8;;https://www.uops.info/html-instr/ANDN_R32_R32_M32.htmlandn ecx, esi, dword ptr [r8+r12*1+0x8]]8;;
+│              1        │   1    │   1   │  0.57                                                  0.43           │       │ ]8;;https://www.uops.info/html-instr/SHL_R64_I8.htmlshl rcx, 0x4]8;;
+│              1        │   1    │   1   │   1                                                                   │       │ ]8;;https://www.uops.info/html-instr/KORTESTB_K_K.htmlkortestb k7, k7]8;;
+│              1        │   1    │   1   │                              1                                        │       │ ]8;;https://www.uops.info/html-instr/PREFETCHT0_M512.htmlprefetcht0 zmmword ptr [rdi+rcx*1]]8;;
+│              1        │   1    │   1   │                                                         1             │       │ ]8;;https://www.uops.info/html-instr/JZ_Rel32.htmljz 0x1f3]8;;
+│              1        │   1    │   1   │                     1                                                 │       │ ]8;;https://www.uops.info/html-instr/VMOVD_XMM_M32.htmlvmovd xmm4, dword ptr [r15+0xc]]8;;
+│              1        │   1    │   1   │                                                1                      │       │ ]8;;https://www.uops.info/html-instr/KADDB_K_K_K.htmlkaddb k4, k7, k7]8;;
+│              2        │   2    │   2   │                                                2                      │       │ ]8;;https://www.uops.info/html-instr/VPCOMPRESSQ_Z_ZMM_K_ZMM.htmlvpcompressq zmm3{k4}{z}, zmm15]8;;
+│              1        │   1    │   1   │                                                1                      │       │ ]8;;https://www.uops.info/html-instr/VPUNPCKLQDQ_XMM_XMM_XMM.htmlvpunpcklqdq xmm6, xmm4, xmm3]8;;
+│              1        │   1    │   2   │                                       1                          1    │       │ ]8;;https://www.uops.info/html-instr/VMOVDQU_M128_XMM.htmlvmovdqu xmmword ptr [r9], xmm6]8;;
+│              1        │   1    │   1   │           0.71                                         0.29           │       │ ]8;;https://www.uops.info/html-instr/ADD_R64_I8.htmladd r9, 0x10]8;;
+│              1        │   1    │   1   │            1                                                          │       │ ]8;;https://www.uops.info/html-instr/LEA_B_I_R64.htmllea r12, ptr [r8+rax*1]]8;;
+│              1        │   1    │   1   │                              1                                        │       │ ]8;;https://www.uops.info/html-instr/MOV_R32_M32.htmlmov r11d, dword ptr [r12+0x8]]8;;
+│              1        │   1    │   1   │            1                                                          │       │ ]8;;https://www.uops.info/html-instr/ANDN_R32_R32_R32.htmlandn ebx, esi, r11d]8;;
+│              1        │   1    │   1   │  0.71                                                  0.29           │       │ ]8;;https://www.uops.info/html-instr/SHL_R64_I8.htmlshl rbx, 0x4]8;;
+│              1        │   1    │   1   │                     1                                                 │       │ ]8;;https://www.uops.info/html-instr/VMOVDQA64_ZMM_M512.htmlvmovdqa64 zmm5, zmmword ptr [rdi+rbx*1]]8;;
+│              1        │   1    │   1   │                              1                                        │       │ ]8;;https://www.uops.info/html-instr/VPBROADCASTQ_ZMM_M64.htmlvpbroadcastq zmm8, qword ptr [r12]]8;;
+│              1        │   1    │   1   │                                                1                      │       │ ]8;;https://www.uops.info/html-instr/VPCMPUQ_K_K_ZMM_ZMM_I8.htmlvpcmpuq k0{k2}, zmm5, zmm8, 0x0]8;;
+│              1        │   1    │   1   │            1                                                          │       │ ]8;;https://www.uops.info/html-instr/LEA_B_D32_R64.htmllea r13, ptr [rax+0x180]]8;;
+│              1        │   1    │   1   │  0.43                                                  0.57           │       │ ]8;;https://www.uops.info/html-instr/ADD_R64_I8.htmladd rax, 0x10]8;;
+│              1        │   1    │   1   │  0.57                                                  0.43           │       │ ]8;;https://www.uops.info/html-instr/AND_21_R64_R64.htmland r13, r10]8;;
+│              1        │   1    │   1   │  0.43     0.14                                         0.43           │       │ ]8;;https://www.uops.info/html-instr/AND_21_R64_R64.htmland rax, r10]8;;
+│              1        │   2    │   2   │            1        1                                                 │       │ ]8;;https://www.uops.info/html-instr/ANDN_R32_R32_M32.htmlandn ecx, esi, dword ptr [r8+r13*1+0x8]]8;;
+│              1        │   1    │   1   │  0.43                                                  0.57           │       │ ]8;;https://www.uops.info/html-instr/SHL_R64_I8.htmlshl rcx, 0x4]8;;
+│              1        │   1    │   1   │   1                                                                   │       │ ]8;;https://www.uops.info/html-instr/KORTESTB_K_K.htmlkortestb k0, k0]8;;
+│              1        │   1    │   1   │                              1                                        │       │ ]8;;https://www.uops.info/html-instr/PREFETCHT0_M512.htmlprefetcht0 zmmword ptr [rdi+rcx*1]]8;;
+│              1        │   1    │   1   │                                                         1             │       │ ]8;;https://www.uops.info/html-instr/JZ_Rel32.htmljz 0x185]8;;
+│              1        │   1    │   1   │                     1                                                 │       │ ]8;;https://www.uops.info/html-instr/VMOVD_XMM_M32.htmlvmovd xmm12, dword ptr [r12+0xc]]8;;
+│              1        │   1    │   1   │                                                1                      │       │ ]8;;https://www.uops.info/html-instr/KADDB_K_K_K.htmlkaddb k6, k0, k0]8;;
+│              2        │   2    │   2   │                                                2                      │       │ ]8;;https://www.uops.info/html-instr/VPCOMPRESSQ_Z_ZMM_K_ZMM.htmlvpcompressq zmm11{k6}{z}, zmm5]8;;
+│              1        │   1    │   1   │                                                1                      │       │ ]8;;https://www.uops.info/html-instr/VPUNPCKLQDQ_XMM_XMM_XMM.htmlvpunpcklqdq xmm13, xmm12, xmm11]8;;
+│              1        │   1    │   2   │                                       1                          1    │       │ ]8;;https://www.uops.info/html-instr/VMOVDQU_M128_XMM.htmlvmovdqu xmmword ptr [r9], xmm13]8;;
+│              1        │   1    │   1   │  0.14     0.14                                         0.71           │       │ ]8;;https://www.uops.info/html-instr/ADD_R64_I8.htmladd r9, 0x10]8;;
+│              1        │   1    │   1   │            1                                                          │       │ ]8;;https://www.uops.info/html-instr/LEA_B_I_R64.htmllea r11, ptr [r8+rax*1]]8;;
+│              1        │   1    │   1   │                              1                                        │       │ ]8;;https://www.uops.info/html-instr/MOV_R32_M32.htmlmov ebx, dword ptr [r11+0x8]]8;;
+│              1        │   1    │   1   │            1                                                          │       │ ]8;;https://www.uops.info/html-instr/ANDN_R32_R32_R32.htmlandn r13d, esi, ebx]8;;
+│              1        │   1    │   1   │  0.29                                                  0.71           │       │ ]8;;https://www.uops.info/html-instr/SHL_R64_I8.htmlshl r13, 0x4]8;;
+│              1        │   1    │   1   │                     1                                                 │       │ ]8;;https://www.uops.info/html-instr/VMOVDQA64_ZMM_M512.htmlvmovdqa64 zmm14, zmmword ptr [rdi+r13*1]]8;;
+│              1        │   1    │   1   │                              1                                        │       │ ]8;;https://www.uops.info/html-instr/VPBROADCASTQ_ZMM_M64.htmlvpbroadcastq zmm15, qword ptr [r11]]8;;
+│              1        │   1    │   1   │                                                1                      │       │ ]8;;https://www.uops.info/html-instr/VPCMPUQ_K_K_ZMM_ZMM_I8.htmlvpcmpuq k7{k2}, zmm14, zmm15, 0x0]8;;
+│              1        │   1    │   1   │            1                                                          │       │ ]8;;https://www.uops.info/html-instr/LEA_B_D32_R64.htmllea r15, ptr [rax+0x180]]8;;
+│              1        │   1    │   1   │  0.14     0.14                                         0.71           │       │ ]8;;https://www.uops.info/html-instr/ADD_R64_I8.htmladd rax, 0x10]8;;
+│              1        │   1    │   1   │  0.57     0.29                                         0.14           │       │ ]8;;https://www.uops.info/html-instr/AND_21_R64_R64.htmland r15, r10]8;;
+│              1        │   1    │   1   │  0.29     0.14                                         0.57           │       │ ]8;;https://www.uops.info/html-instr/AND_21_R64_R64.htmland rax, r10]8;;
+│              1        │   2    │   2   │            1        1                                                 │       │ ]8;;https://www.uops.info/html-instr/ANDN_R32_R32_M32.htmlandn ecx, esi, dword ptr [r8+r15*1+0x8]]8;;
+│              1        │   1    │   1   │  0.71                                                  0.29           │       │ ]8;;https://www.uops.info/html-instr/SHL_R64_I8.htmlshl rcx, 0x4]8;;
+│              1        │   1    │   1   │   1                                                                   │       │ ]8;;https://www.uops.info/html-instr/KORTESTB_K_K.htmlkortestb k7, k7]8;;
+│              1        │   1    │   1   │                              1                                        │       │ ]8;;https://www.uops.info/html-instr/PREFETCHT0_M512.htmlprefetcht0 zmmword ptr [rdi+rcx*1]]8;;
+│              1        │   1    │   1   │            1                                                          │       │ ]8;;https://www.uops.info/html-instr/LEA_B_I_R64.htmllea rcx, ptr [r8+r14*1]]8;;
+│              1        │   1    │   1   │                                                         1             │       │ ]8;;https://www.uops.info/html-instr/JZ_Rel32.htmljz 0x113]8;;
+│              1        │   1    │   1   │                     1                                                 │       │ ]8;;https://www.uops.info/html-instr/VMOVD_XMM_M32.htmlvmovd xmm3, dword ptr [r11+0xc]]8;;
+│              1        │   1    │   1   │                                                1                      │       │ ]8;;https://www.uops.info/html-instr/KADDB_K_K_K.htmlkaddb k4, k7, k7]8;;
+│              2        │   2    │   2   │                                                2                      │       │ ]8;;https://www.uops.info/html-instr/VPCOMPRESSQ_Z_ZMM_K_ZMM.htmlvpcompressq zmm7{k4}{z}, zmm14]8;;
+│              1        │   1    │   1   │                                                1                      │       │ ]8;;https://www.uops.info/html-instr/VPUNPCKLQDQ_XMM_XMM_XMM.htmlvpunpcklqdq xmm4, xmm3, xmm7]8;;
+│              1        │   1    │   2   │                                       1                          1    │       │ ]8;;https://www.uops.info/html-instr/VMOVDQU_M128_XMM.htmlvmovdqu xmmword ptr [r9], xmm4]8;;
+│              1        │   1    │   1   │  0.43                                                  0.57           │       │ ]8;;https://www.uops.info/html-instr/ADD_R64_I8.htmladd r9, 0x10]8;;
+│              1        │   1    │   1   │  0.14     0.86                                                        │       │ ]8;;https://www.uops.info/html-instr/MOV_R32_I32.htmlmov r13d, 0xffffffff]8;;
+│              1        │   1    │   2   │            1                 1                                        │       │ ]8;;https://www.uops.info/html-instr/CRC32_R64_M64.htmlcrc32 r13, qword ptr [rdx]]8;;
+│              1        │   1    │   1   │            1                                                          │       │ ]8;;https://www.uops.info/html-instr/ANDN_R32_R32_R32.htmlandn r11d, esi, r13d]8;;
+│              1        │   1    │   1   │  0.86                                                  0.14           │       │ ]8;;https://www.uops.info/html-instr/SHL_R64_I8.htmlshl r11, 0x4]8;;
+│              1        │   1    │   1   │                     1                                                 │       │ ]8;;https://www.uops.info/html-instr/PREFETCHT2_M512.htmlprefetcht2 zmmword ptr [rdi+r11*1]]8;;
+│              1        │   1    │   1   │  0.71     0.29                                                        │       │ ]8;;https://www.uops.info/html-instr/MOV_R32_I32.htmlmov r11d, 0xffffffff]8;;
+│              1        │   1    │   2   │            1                 1                                        │       │ ]8;;https://www.uops.info/html-instr/CRC32_R64_M64.htmlcrc32 r11, qword ptr [rdx+0x10]]8;;
+│              1        │   1    │   1   │  0.57     0.29                                         0.14           │       │ ]8;;https://www.uops.info/html-instr/MOV_R32_I32.htmlmov r15d, 0xffffffff]8;;
+│              1        │   1    │   1   │            1                                                          │       │ ]8;;https://www.uops.info/html-instr/ANDN_R32_R32_R32.htmlandn ebx, esi, r11d]8;;
+│              1        │   1    │   1   │  0.29                                                  0.71           │       │ ]8;;https://www.uops.info/html-instr/SHL_R64_I8.htmlshl rbx, 0x4]8;;
+│              1        │   1    │   1   │                     1                                                 │       │ ]8;;https://www.uops.info/html-instr/PREFETCHT2_M512.htmlprefetcht2 zmmword ptr [rdi+rbx*1]]8;;
+│              1        │   1    │   1   │  0.43     0.14                                         0.43           │       │ ]8;;https://www.uops.info/html-instr/MOV_R32_I32.htmlmov ebx, 0xffffffff]8;;
+│              1        │   1    │   2   │            1                 1                                        │       │ ]8;;https://www.uops.info/html-instr/CRC32_R64_M64.htmlcrc32 r15, qword ptr [rdx+0x20]]8;;
+│              1        │   1    │   2   │            1        1                                                 │       │ ]8;;https://www.uops.info/html-instr/CRC32_R64_M64.htmlcrc32 rbx, qword ptr [rdx+0x30]]8;;
+│              1        │   1    │   1   │            1                                                          │       │ ]8;;https://www.uops.info/html-instr/ANDN_R32_R32_R32.htmlandn r12d, esi, r15d]8;;
+│              1        │   1    │   1   │  0.71                                                  0.29           │       │ ]8;;https://www.uops.info/html-instr/SHL_R64_I8.htmlshl r12, 0x4]8;;
+│  1                    │   1    │   1   │                              1                                        │       │ ]8;;https://www.uops.info/html-instr/PREFETCHT2_M512.htmlprefetcht2 zmmword ptr [rdi+r12*1]]8;;
+│  1                    │   1    │   1   │            1                                                          │       │ ]8;;https://www.uops.info/html-instr/ANDN_R32_R32_R32.htmlandn r12d, esi, ebx]8;;
+│  1                    │   1    │   1   │  0.29                                                  0.71           │       │ ]8;;https://www.uops.info/html-instr/SHL_R64_I8.htmlshl r12, 0x4]8;;
+│  1                    │   1    │   1   │                     1                                                 │       │ ]8;;https://www.uops.info/html-instr/PREFETCHT2_M512.htmlprefetcht2 zmmword ptr [rdi+r12*1]]8;;
+│  1                    │   1    │   1   │            1                                                          │       │ ]8;;https://www.uops.info/html-instr/LEA_B_D8_R64.htmllea r12, ptr [r14+0x40]]8;;
+│  1                    │   1    │   1   │                              1                                        │       │ ]8;;https://www.uops.info/html-instr/VMOVDQU64_ZMM_M512.htmlvmovdqu64 zmm6, zmmword ptr [rdx]]8;;
+│  1                    │   1    │   2   │                     1                                   1             │   J   │ ]8;;https://www.uops.info/html-instr/CMP_M64_R64.htmlcmp qword ptr [rsp], r12]8;;
+│                       │        │       │                                                                       │   M   │ ]8;;https://www.uops.info/html-instr/JB_Rel8.htmljb 0x79]8;;
+│  1                    │   1    │   2   │                                       1                          1    │       │ ]8;;https://www.uops.info/html-instr/VMOVDQU64_M512_ZMM.htmlvmovdqu64 zmmword ptr [rcx], zmm6]8;;
+│  1                    │   1    │   2   │                                       1                          1    │       │ ]8;;https://www.uops.info/html-instr/MOV_M32_R32.htmlmov dword ptr [rcx+0x8], r13d]8;;
+│  1                    │   1    │   2   │                              1        1                               │       │ ]8;;https://www.uops.info/html-instr/MOV_M32_R32.htmlmov dword ptr [r8+r14*1+0x18], r11d]8;;
+│  1                    │   1    │   2   │                     1                 1                               │       │ ]8;;https://www.uops.info/html-instr/MOV_M32_R32.htmlmov dword ptr [r8+r14*1+0x28], r15d]8;;
+│  1                    │   1    │   2   │                              1        1                               │       │ ]8;;https://www.uops.info/html-instr/MOV_M32_R32.htmlmov dword ptr [r8+r14*1+0x38], ebx]8;;
+│  1                    │   1    │       │                                                                       │       │ ]8;;https://www.uops.info/html-instr/MOV_89_R64_R64.htmlmov r14, r12]8;;
+│  1                    │   1    │   1   │  0.57                                                  0.43           │       │ ]8;;https://www.uops.info/html-instr/ADD_R64_I8.htmladd rdx, 0x40]8;;
+│  1                    │   1    │   1   │  0.57                                                  0.43           │       │ ]8;;https://www.uops.info/html-instr/AND_21_R64_R64.htmland r14, r10]8;;
+│  1                    │   1    │   2   │                     1                                   1             │       │ ]8;;https://www.uops.info/html-instr/CMP_M64_R64.htmlcmp qword ptr [rsp-0x18], rdx]8;;
+│                       │        │       │                                                                       │   M   │ ]8;;https://www.uops.info/html-instr/JZ_Rel8.htmljz 0x4f]8;;
+│  1                    │   1    │   1   │            1                                                          │       │ ]8;;https://www.uops.info/html-instr/LEA_B_I_R64.htmllea r13, ptr [r8+rax*1]]8;;
+│  1                    │   1    │   1   │                              1                                        │       │ ]8;;https://www.uops.info/html-instr/MOV_R32_M32.htmlmov r11d, dword ptr [r13+0x8]]8;;
+│  1                    │   1    │   1   │            1                                                          │       │ ]8;;https://www.uops.info/html-instr/ANDN_R32_R32_R32.htmlandn ebx, esi, r11d]8;;
+│  1                    │   1    │   1   │  0.43                                                  0.57           │       │ ]8;;https://www.uops.info/html-instr/SHL_R64_I8.htmlshl rbx, 0x4]8;;
+│  1                    │   1    │   1   │                     1                                                 │       │ ]8;;https://www.uops.info/html-instr/VMOVDQA64_ZMM_M512.htmlvmovdqa64 zmm8, zmmword ptr [rdi+rbx*1]]8;;
+│  1                    │   1    │   1   │                              1                                        │       │ ]8;;https://www.uops.info/html-instr/VPBROADCASTQ_ZMM_M64.htmlvpbroadcastq zmm9, qword ptr [r13]]8;;
+│  1                    │   1    │   1   │                                                1                      │       │ ]8;;https://www.uops.info/html-instr/VPCMPUQ_K_K_ZMM_ZMM_I8.htmlvpcmpuq k4{k2}, zmm8, zmm9, 0x0]8;;
+│  1                    │   1    │   1   │           0.57                                0.43                    │       │ ]8;;https://www.uops.info/html-instr/LEA_B_D32_R64.htmllea rcx, ptr [rax+0x180]]8;;
+│  1                    │   1    │   1   │  0.57                                                  0.43           │       │ ]8;;https://www.uops.info/html-instr/ADD_R64_I8.htmladd rax, 0x10]8;;
+│  1                    │   1    │   1   │  0.71                                                  0.29           │       │ ]8;;https://www.uops.info/html-instr/AND_21_R64_R64.htmland rcx, r10]8;;
+│  1                    │   1    │   1   │  0.43                                                  0.57           │       │ ]8;;https://www.uops.info/html-instr/AND_21_R64_R64.htmland rax, r10]8;;
+│  1                    │   2    │   2   │            1        1                                                 │       │ ]8;;https://www.uops.info/html-instr/ANDN_R32_R32_M32.htmlandn r15d, esi, dword ptr [r8+rcx*1+0x8]]8;;
+│  1                    │   1    │   1   │  0.86                                                  0.14           │       │ ]8;;https://www.uops.info/html-instr/SHL_R64_I8.htmlshl r15, 0x4]8;;
+│  1                    │   1    │   1   │   1                                                                   │       │ ]8;;https://www.uops.info/html-instr/KORTESTB_K_K.htmlkortestb k4, k4]8;;
+│  1                    │   1    │   1   │                              1                                        │       │ ]8;;https://www.uops.info/html-instr/PREFETCHT0_M512.htmlprefetcht0 zmmword ptr [rdi+r15*1]]8;;
+│  1                    │   1    │   1   │                                                         1             │       │ ]8;;https://www.uops.info/html-instr/JNZ_Rel8.htmljnz 0x2]8;;
+├───────────────────────┼────────┼───────┼───────────────────────────────────────────────────────────────────────┼───────┤
+│  32         93        │  129   │  143  │ 20.71    28.71      19       19       9      20.43    20.14      6    │       │ Total
+└───────────────────────┴────────┴───────┴───────────────────────────────────────────────────────────────────────┴───────┘
+

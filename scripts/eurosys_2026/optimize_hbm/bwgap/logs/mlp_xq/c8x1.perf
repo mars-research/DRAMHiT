@@ -1,0 +1,8 @@
+# started on Fri Nov 13 15:15:22 2026
+
+23837564262,,cycles,7410814412,83.00,,
+1740019316,,offcore_requests.data_rd,7410552717,83.00,,
+3477505392,,offcore_requests.all_requests,7417027293,83.00,,
+1737839355,,l2_lines_out.non_silent,7417850215,83.00,,
+5769686,,l2_lines_out.silent,7417396644,83.00,,
+4087353394,,xq.full_cycles,5924497415,66.00,,

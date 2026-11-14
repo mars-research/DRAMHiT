@@ -1,0 +1,1 @@
+sudo perf record -q -e cycles:u -b -c 2000003 -o lbr.data -- <a25 S_base fill 10 command>

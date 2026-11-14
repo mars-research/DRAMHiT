@@ -1,0 +1,78 @@
+# one LBR sample (t=85866.930893:) decoded, oldest branch first.
+# Between branch k (lands at TO_k) and branch k+1 (leaves at FROM_k+1) the CPU ran straight-line code,
+# so every instruction in [TO_k, FROM_k+1] executed exactly once. profile_lbr.py adds 1 to each of them.
+
+range  0: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+      468a76  lea    rsi,[rax+0x80]
+      468a7d  and    rsi,rdi
+      468a80  mov    ecx,r9d
+      468a83  and    ecx,DWORD PTR [r8+rsi*1+0x8]
+      468a88  lea    rsi,[r8+rax*1]
+      468a8c  mov    r11,rcx
+      468a8f  mov    ecx,DWORD PTR [rsi+0x8]
+      468a92  mov    ebx,r9d
+      468a95  and    ebx,ecx
+      468a97  shl    rbx,0x4
+      468a9b  vmovdqa64 zmm8,ZMMWORD PTR [r10+rbx*1]
+      468aa2  mov    rbx,QWORD PTR [rsi]
+      468aa5  shl    r11,0x4
+      468aa9  vpbroadcastq zmm9,rbx
+      468aaf  vpcmpequq k5{k4},zmm8,zmm9
+      468ab6  add    rax,0x10
+      468aba  prefetcht0 BYTE PTR [r10+r11*1]
+      468abf  lea    r11,[r8+rdx*1]
+      468ac3  add    rdx,0x10
+      468ac7  and    rax,rdi
+      468aca  and    rdx,rdi
+      468acd  kortestb k5,k5
+      468ad1  je     468a38
+      468ad7  mov    esi,DWORD PTR [rsi+0xc]
+      468ada  kshiftlb k7,k5,0x1
+      468ae0  vpcompressq zmm0{k7}{z},zmm8
+      468ae6  mov    DWORD PTR [r14],esi
+      468ae9  vmovq  QWORD PTR [r14+0x8],xmm0
+      468aef  add    r14,0x10
+      468af3  mov    rbx,QWORD PTR [r13+0x0]
+      468af7  mov    r15,r12
+      468afa  crc32  r15,rbx
+      468b00  mov    ecx,r9d
+      468b03  vmovd  xmm13,r15d
+      468b08  vpinsrd xmm14,xmm13,DWORD PTR [r13+0xc],0x1
+      468b0f  and    ecx,r15d
+      468b12  shl    rcx,0x4
+      468b16  add    r13,0x10
+      468b1a  prefetcht2 BYTE PTR [r10+rcx*1]
+      468b1f  mov    QWORD PTR [r11],rbx
+      468b22  vmovq  QWORD PTR [r11+0x8],xmm14
+      468b28  cmp    r13,QWORD PTR [rsp-0x8]
+      468b2d  jne    468a76
+range  1: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range  2: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range  3: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range  4: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range  5: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range  6: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range  7: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range  8: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range  9: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 10: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 11: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 12: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 13: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 14: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 15: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 16: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 17: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 18: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 19: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 20: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 21: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 22: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 23: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 24: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 25: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 26: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 27: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 28: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 29: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
+range 30: 468a76 .. 468b2d  (43 find_batch instructions, +1 each)
