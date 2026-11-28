@@ -1,0 +1,2 @@
+{"config": {"preset": "XMAX_hbm"}, "registers": {"rdi": "buf", "rcx": 0, "rsi": 3000, "r11": 0},
+ "memory": {"buf": {"size": 1073741824, "warm": false}}}

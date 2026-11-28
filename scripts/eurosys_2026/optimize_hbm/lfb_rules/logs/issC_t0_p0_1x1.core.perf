@@ -1,0 +1,8 @@
+# started on Tue Nov 24 17:28:10 2026
+
+16063645821,,cycles,5963097303,100.00,,
+11539509224,,instructions,5963029398,100.00,0.72,insn per cycle
+546074,,int_misc.recovery_cycles,5962963087,100.00,,
+33581,,br_misp_retired.all_branches,5962895987,100.00,,
+9873846033,,rs.empty,5962828673,100.00,,
+14576316606,,uops_retired.stalls,5962757912,100.00,,

@@ -1,0 +1,9 @@
+# started on Mon Nov 23 10:03:48 2026
+
+20654236229,,cycles,7666197421,100.00,,
+20698899408,,ref-cycles,7666142235,100.00,,
+59504727132,,instructions,7666103791,100.00,2.88,insn per cycle
+485407479939,,offcore_requests_outstanding.data_rd,7666067097,100.00,,
+1486444484,,offcore_requests.data_rd,7666030303,100.00,,
+8871107,,xq.full_cycles,7665993051,100.00,,
+10817286219,,l1d_pend_miss.fb_full,7665955278,100.00,,

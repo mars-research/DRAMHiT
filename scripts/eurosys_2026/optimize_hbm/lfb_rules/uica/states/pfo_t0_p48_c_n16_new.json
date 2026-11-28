@@ -1,0 +1,2 @@
+{"config": {"preset": "XMAX_hbm", "nOverflow": 16, "fbArb": "new"}, "registers": {"rdi": "buf", "rcx": 64, "rsi": 3064, "r11": 0, "r15": 3735928559, "r12": 16777215},
+ "memory": {"buf": {"size": 1073741824, "warm": false}}}

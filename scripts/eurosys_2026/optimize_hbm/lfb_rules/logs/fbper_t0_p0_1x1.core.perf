@@ -1,0 +1,9 @@
+# started on Tue Nov 24 13:50:31 2026
+
+16816002397,,cycles,4488535842,71.00,,
+11614360803,,instructions,5387110598,85.00,0.69,insn per cycle
+1446159597,,sw_prefetch_access.t0,5387370221,85.00,,
+1202901889,,l2_rqsts.hwpf_miss,5388641602,85.00,,
+15738180520,,l1d_pend_miss.fb_full,5388809346,85.00,,
+261102409,,l1d_pend_miss.fb_full_periods,5389477543,85.00,,
+0,,fbfull_ge2,3590473228,57.00,,

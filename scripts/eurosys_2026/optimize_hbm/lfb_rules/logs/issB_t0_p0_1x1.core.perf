@@ -1,0 +1,8 @@
+# started on Tue Nov 24 17:28:03 2026
+
+16129718336,,cycles,5986617597,100.00,,
+11551754246,,instructions,5986561765,100.00,0.72,insn per cycle
+6301256056,,idq_bubbles.core,5986523706,100.00,,
+10121358355,,uops_retired.slots,5986485967,100.00,,
+18782,,machine_clears.count,5986448950,100.00,,
+112437,,int_misc.clears_count,5986411448,100.00,,

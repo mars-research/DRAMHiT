@@ -1,0 +1,14 @@
+# started on Tue Nov 24 17:25:22 2026
+
+16463075380,,cycles,4929574764,79.00,,
+11591607807,,instructions,5546170522,90.00,0.70,insn per cycle
+52651903833,,topdown.slots_p,4314358708,70.00,,
+36035235047,,topdown.backend_bound_slots,4314358708,70.00,,
+13089789,,topdown.bad_spec_slots,4314358708,70.00,,
+12948446178,,uops_issued.any,4313591725,69.00,,
+10153612562,,uops_retired.slots,4312904538,69.00,,
+6412051779,,idq_bubbles.core,4313430595,69.00,,
+18710,,machine_clears.count,4313483674,69.00,,
+136017,,int_misc.clears_count,4313749464,70.00,,
+642395,,int_misc.recovery_cycles,3696766526,59.00,,
+52219,,br_misp_retired.all_branches,4313117924,69.00,,

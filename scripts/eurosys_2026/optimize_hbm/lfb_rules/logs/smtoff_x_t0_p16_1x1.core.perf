@@ -1,0 +1,8 @@
+# started on Wed Nov 25 16:32:39 2026
+
+19552120660,,cycles,7258034703,100.00,,
+35465192922,,instructions,7257984868,100.00,1.81,insn per cycle
+117309567990,,topdown.slots_p,7257952275,100.00,,
+176881,,int_misc.uop_dropping,7257926982,100.00,,
+34021921626,,uops_issued.any,7257890432,100.00,,
+181446464,,cpu_clk_unhalted.one_thread_active,7257853758,100.00,,

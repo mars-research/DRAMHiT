@@ -1,0 +1,9 @@
+# started on Tue Nov 24 13:50:39 2026
+
+33934231577,,cycles,9054209638,71.00,,
+87153780165,,instructions,10865828944,85.00,2.57,insn per cycle
+1554830478,,sw_prefetch_access.t0,10865691831,85.00,,
+793563881,,l2_rqsts.hwpf_miss,10867235735,85.00,,
+21794006599,,l1d_pend_miss.fb_full,10867624385,85.00,,
+428920500,,l1d_pend_miss.fb_full_periods,10868263238,85.00,,
+0,,fbfull_ge2,7243177841,57.00,,
