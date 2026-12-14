@@ -42,18 +42,18 @@ gt = {
     "core_GHz": round(cyc / secs / 1e9, 3),
     "IPC": round(c["instructions"] / cyc, 3),
     "cycles_per_find": round(cyc / finds, 2), "instr_per_find": round(c["instructions"] / finds, 2),
-    "HBM_rd_GBps": round(u["mem_rd"] * 64 / usecs / 1e9, 2), "HBM_wr_GBps": round(u["mem_wr"] * 64 / usecs / 1e9, 2),
-    "HBM_rd_lines_per_find": round(u["mem_rd"] * secs / usecs / finds, 3),
-    "HBM_wr_lines_per_find": round(u["mem_wr"] * secs / usecs / finds, 3),
+    "HBM_rd_GBps": round(u["mem_rd"] * 32 / usecs / 1e9, 2), "HBM_wr_GBps": round(u["mem_wr"] * 32 / usecs / 1e9, 2),
+    "HBM_rd_lines_per_find": round(u["mem_rd"] / 2 * secs / usecs / finds, 3),
+    "HBM_wr_lines_per_find": round(u["mem_wr"] / 2 * secs / usecs / finds, 3),
     "fb_full_pct_cycles": round(100 * c["l1d_pend_miss.fb_full"] / cyc, 1),
     "xq_full_pct_cycles": round(100 * c["xq.full_cycles"] / cyc, 1),
-    "L1_miss_occupancy_avg (l1d_pend_miss.pending/cycles)": round(c["l1d_pend_miss.pending"] / cyc, 2),
-    "offcore_rd_occupancy_avg (W)": round(c["offcore_requests_outstanding.data_rd"] / cyc, 2),
-    "offcore_rd_latency_cycles (U)": round(c["offcore_requests_outstanding.data_rd"] / c["offcore_requests.data_rd"], 1),
+    "demand_L1_miss_occupancy_avg (l1d_pend_miss.pending/cycles)": round(c["l1d_pend_miss.pending"] / cyc, 2),
+    "offcore_rd_occupancy_avg (U)": round(c["offcore_requests_outstanding.data_rd"] / cyc, 2),
+    "offcore_rd_latency_cycles (W)": round(c["offcore_requests_outstanding.data_rd"] / c["offcore_requests.data_rd"], 1),
     "per_find": {k: round(v / finds, 4) for k, v in sorted(c.items()) if k not in ("cycles", "instructions", "ref-cycles")},
     "raw_window_counts": {**{k: int(v) for k, v in c.items()}, **{"hbm_" + k: int(v) for k, v in u.items()}},
     "core_event_run_pct": crun,
-    "notes": "1 thread on cpu0; core events cpu0 only, multiplexed (scaled by perf); HBM = all 32 uncore_hbm boxes, "
+    "notes": "1 thread on cpu0; core events cpu0 only, multiplexed (scaled by perf); HBM = all 32 uncore_hbm boxes, CAS counts x 32 B (64 B line = 2 CAS), "
              "includes other system traffic. sw_pref_miss = l2_rqsts.swpf_miss, hw_pref_miss = l2_rqsts.hwpf_miss "
              "(hw prefetchers off: --hw-pref 0 + prefetch_control_hbm.sh off).",
 }
