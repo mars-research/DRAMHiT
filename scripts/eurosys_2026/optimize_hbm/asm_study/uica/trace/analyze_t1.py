@@ -35,13 +35,18 @@ def load(name, iv=0.2):
 c, crun, secs = load("core.csv"); u, _, usecs = load("unc.csv")
 finds = dh["find_ops"] * secs / (fe - fs)          # finds inside the window (steady rate)
 cyc = c["cycles"]
+sh = json.loads((D / "find_batch_share.json").read_text()) if (D / "find_batch_share.json").exists() else None
 gt = {
     "window_s": round(secs, 2), "find_phase_s": round(fe - fs, 2),
     "dramhit": dh,
     "Mfinds_per_s": round(dh["find_ops"] / (fe - fs) / 1e6, 1),
     "core_GHz": round(cyc / secs / 1e9, 3),
     "IPC": round(c["instructions"] / cyc, 3),
-    "cycles_per_find": round(cyc / finds, 2), "instr_per_find": round(c["instructions"] / finds, 2),
+    # cycles_per_find = find_batch only (harness excluded), from the sampled cycle share (find_batch_share.json)
+    "cycles_per_find": round(cyc / finds * sh["find_batch_cycle_share"], 2) if sh else None,
+    "find_batch_cycle_share": sh["find_batch_cycle_share"] if sh else None,
+    "instr_per_find": sh.get("find_batch_instr_per_find") if sh else None,
+    "cycles_per_find_total": round(cyc / finds, 2), "instr_per_find_total": round(c["instructions"] / finds, 2),
     "HBM_rd_GBps": round(u["mem_rd"] * 32 / usecs / 1e9, 2), "HBM_wr_GBps": round(u["mem_wr"] * 32 / usecs / 1e9, 2),
     "HBM_rd_lines_per_find": round(u["mem_rd"] / 2 * secs / usecs / finds, 3),
     "HBM_wr_lines_per_find": round(u["mem_wr"] / 2 * secs / usecs / finds, 3),
@@ -58,5 +63,5 @@ gt = {
              "(hw prefetchers off: --hw-pref 0 + prefetch_control_hbm.sh off).",
 }
 (D / "ground_truth.json").write_text(json.dumps(gt, indent=1))
-print(D.name, {k: gt[k] for k in ("Mfinds_per_s", "cycles_per_find", "core_GHz", "HBM_rd_GBps", "fb_full_pct_cycles", "xq_full_pct_cycles")},
+print(D.name, {k: gt[k] for k in ("Mfinds_per_s", "cycles_per_find", "cycles_per_find_total", "core_GHz", "HBM_rd_GBps", "fb_full_pct_cycles", "xq_full_pct_cycles")},
       "swpf_miss/find", gt["per_find"].get("l2_rqsts.swpf_miss"), "hwpf_miss/find", gt["per_find"].get("l2_rqsts.hwpf_miss"))
