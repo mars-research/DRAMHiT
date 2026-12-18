@@ -108,6 +108,12 @@ if(DEEP_FIND_PLAIN_AND)
     add_definitions(-DDEEP_FIND_PLAIN_AND)
 endif()
 option(DEEP_FIND_EMBCAST "deep find pop: key compare with a {1to8} memory-broadcast operand" OFF)
+# find_batch_best_scalar: D_best (find_batch_d_best) with the vector instructions replaced by scalar ones.
+# Needs D_best's flags; turns on DEEP_FIND_READABLE too (the pointer ring needs its 2x-aligned allocation).
+option(DEEP_FIND_SCALAR "find_batch: D_best written with scalar loads/compares/stores (no AVX in the find loop)" OFF)
+if(DEEP_FIND_SCALAR)
+    add_definitions(-DDEEP_FIND_SCALAR -DDEEP_FIND_READABLE)
+endif()
 if(DEEP_FIND_EMBCAST)
     add_definitions(-DDEEP_FIND_EMBCAST)
 endif()

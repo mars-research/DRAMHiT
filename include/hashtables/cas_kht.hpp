@@ -1000,7 +1000,9 @@ class CASHashTable : public BaseHashTable {
   // noinline: one out-of-line find_batch per build, so its asm can be extracted and compared
   // (the scalar path was otherwise inlined into the harness; the deep path was already out of line)
   __attribute__((noinline)) void find_batch(const FindArguments &kp, ValuePairs &vp, collector_type *collector) {
-#ifdef DEEP_FIND_READABLE
+#if defined(DEEP_FIND_SCALAR)
+    find_batch_best_scalar(kp, vp, collector);  // D_best without vector instructions
+#elif defined(DEEP_FIND_READABLE)
     find_batch_d_best(kp, vp, collector);  // D_best written out in one body (see find_batch_d_best)
 #else
     find_batch_impl(kp, vp, collector);
@@ -1640,6 +1642,125 @@ class CASHashTable : public BaseHashTable {
     }
   }
 #endif  // DEEP_FIND_READABLE
+
+#ifdef DEEP_FIND_SCALAR
+  // =============================================================================================
+  // find_batch_best_scalar: find_batch_d_best with every AVX-512 / SSE vector operation replaced by
+  // plain 64-bit loads, compares and stores (for running find_batch in an emulator without AVX).
+  // Same ring, same prefetches (distance and hints), same table layout, same results.
+  //   vector op in find_batch_d_best                 -> here
+  //   64 B bucket load + vpcmpuq vs broadcast key    -> 4 qword loads of the key slots, 4 compares
+  //   kaddb + vpcompressq (value after the key)       -> load the qword after the matching key
+  //   vpcmpuq vs zero (empty key slot)                -> the same 4 key qwords compared with 0
+  //   16 B result store {key_id, value}               -> two qword stores
+  //   16 B re-queue (load, pinsrd hash, store)        -> qword key + dword hash + dword key_id stores
+  //   64 B push of 4 arguments (+ masked wrap stores) -> per argument: qword key, dword hash, dword id
+  //   andn asm for the bucket offset (BMI1, VEX)      -> (hash & mask) << 4 in C
+  // crc32 (SSE4.2, a scalar instruction) is kept, via __builtin_ia32_crc32di: the _mm_crc32_u64 wrapper
+  // carries the file's AVX target and cannot be inlined into a no-avx function.
+  // =============================================================================================
+  // noinline + target("no-avx"): compiled without AVX/AVX2/AVX-512 (and without VEX encodings), so the
+  // compiler cannot re-vectorize the scalar code; out of line so it is not inlined into AVX code. No lambdas
+  // (they would not inherit the target). Calls out of it (pop_find_queue, add_to_find_queue_t: 1-3 leftover
+  // arguments, or a ring that is not yet full) still go to the regular, vectorized code.
+  __attribute__((noinline, target("no-avx"))) void find_batch_best_scalar(FindArguments args, ValuePairs &vp,
+                                                                          collector_type *collector) {
+    static_assert(sizeof(FQE) == 16 && offsetof(FQE, hash) == 8 && offsetof(FQE, key_id) == 12,
+                  "16 B ring entry {key, hash, key_id}");
+    static_assert(sizeof(FindArgument) == 16 && offsetof(FindArgument, id) == 12,
+                  "a FindArgument {key, -, id} has the ring entry's layout");
+    static_assert(sizeof(FindResult) == 16 && offsetof(FindResult, value) == 8, "16 B result {id, value}");
+    static_assert(sizeof(KV) == 16, "bucket byte offset = bucket index * 16");
+    constexpr uint64_t ENTRY = 16;  // bytes per ring entry
+
+    const bool ring_full = ((this->find_head - this->find_tail) & FIND_QUEUE_SZ_MASK) >= (find_queue_sz - 1);
+    if (ring_full) [[likely]] {
+      FQE *const ring = this->find_queue;
+      const uintptr_t ring_bytes = (uintptr_t)this->find_queue_sz * ENTRY;
+#define WRAP(p) (reinterpret_cast<FQE *>((uintptr_t)(p) & ~ring_bytes))
+      FQE *tail = ring + this->find_tail;
+      FQE *head = ring + this->find_head;
+
+      FindResult *result = vp.second;
+      uint32_t not_found = 0;
+
+      const char *const table = reinterpret_cast<const char *>(this->hashtable);
+      const uint64_t bucket_mask = (uint64_t)HT_BUCKET_MASK;
+#define BUCKET_OFFSET(h) ((((uint64_t)(h)) & bucket_mask) << 4)
+
+      FindArgument *arg = args.data();
+      FindArgument *const steps_end = arg + (args.size() & ~(size_t)3);
+
+      for (; arg != steps_end; arg += 4) {
+        // ===== pop: complete 4 finds =====
+#pragma GCC unroll 4
+        for (uint32_t k = 0; k < 4; k++) {
+          for (;;) {
+            const FQE &ahead = *WRAP(tail + PREFETCH_FIND_NEXT_DISTANCE);
+            __builtin_prefetch(table + BUCKET_OFFSET(ahead.hash), false, 3);
+
+            FQE &entry = *tail;
+            tail = WRAP(tail + 1);
+            const uint64_t *const bucket = reinterpret_cast<const uint64_t *>(table + BUCKET_OFFSET(entry.hash));
+            const uint64_t key = entry.key;
+            // the 4 key slots are qwords 0, 2, 4, 6; each value is the qword after its key
+            const uint64_t k0 = bucket[0], k1 = bucket[2], k2 = bucket[4], k3 = bucket[6];
+            int slot = -1;
+            if (k0 == key) slot = 0;
+            else if (k1 == key) slot = 1;
+            else if (k2 == key) slot = 2;
+            else if (k3 == key) slot = 3;
+
+            if (slot >= 0) [[likely]] {
+              *reinterpret_cast<uint64_t *>(result) = (uint64_t)entry.key_id;  // {id, zero padding}
+              result->value = bucket[2 * slot + 1];
+              result++;
+              break;
+            }
+            if (k0 == 0 || k1 == 0 || k2 == 0 || k3 == 0) {  // an empty key slot: the key is absent
+              not_found++;
+              break;
+            }
+            // full bucket without the key: next probe (uniform probing), prefetch it, re-queue at head
+            const uint32_t next_hash = (uint32_t)__builtin_ia32_crc32di(0xffffffff, (uint64_t)entry.hash);
+            __builtin_prefetch(table + BUCKET_OFFSET(next_hash), false, 1);
+            const uint32_t key_id = entry.key_id;
+            head->key = key;
+            head->hash = next_hash;
+            head->key_id = key_id;
+            head = WRAP(head + 1);
+          }
+        }
+
+        // ===== push: queue the next 4 arguments =====
+#pragma GCC unroll 4
+        for (int j = 0; j < 4; j++) {
+          const uint32_t hash = (uint32_t)__builtin_ia32_crc32di(0xffffffff, arg[j].key);
+          __builtin_prefetch(table + BUCKET_OFFSET(hash), false, 1);  // first prefetch, DRAM -> L2
+          FQE *const slot = WRAP(head + j);                            // wraps per entry: no split store
+          slot->key = arg[j].key;
+          slot->hash = hash;
+          slot->key_id = arg[j].id;
+        }
+        head = WRAP(head + 4);
+      }
+      this->find_tail = tail - ring;
+      this->find_head = head - ring;
+      vp.first += (steps_end - args.data()) - not_found;
+      for (FindArgument *const end = args.data() + args.size(); arg != end; ++arg) {
+        pop_find_queue(vp, collector);
+        add_to_find_queue_t(arg, collector);
+      }
+    } else [[unlikely]] {
+      for (auto &data : args) {
+        if (get_find_queue_sz() >= FIND_QUEUE_SZ_MASK) pop_find_queue(vp, collector);
+        add_to_find_queue_t(&data, collector);
+      }
+    }
+#undef WRAP
+#undef BUCKET_OFFSET
+  }
+#endif  // DEEP_FIND_SCALAR
 
 #endif
 
