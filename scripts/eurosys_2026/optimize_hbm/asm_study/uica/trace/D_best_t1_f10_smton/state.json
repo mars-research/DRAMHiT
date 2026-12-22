@@ -1,0 +1,12 @@
+{
+ "config": "XMAX_hbm",
+ "trace": {
+  "file": "D_best.trc"
+ },
+ "run": {
+  "loopHead": 224,
+  "maxRounds": null,
+  "skipInstructions": 50000,
+  "maxInstructions": 200000
+ }
+}

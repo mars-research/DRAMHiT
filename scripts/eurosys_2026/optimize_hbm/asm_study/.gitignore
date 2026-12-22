@@ -1,0 +1,4 @@
+# 8 MB binaries and 130 MB steptrace files: too large for git, rebuilt by build_variant.sh / uica/trace/run_t1.sh
+*.dramhit
+*.trc
+smt_counter/smt_counter

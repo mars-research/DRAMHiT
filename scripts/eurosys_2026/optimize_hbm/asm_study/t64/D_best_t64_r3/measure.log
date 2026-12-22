@@ -1,0 +1,160 @@
+2026-12-19 15:53:59.753 INFO  [48306] [initializeLogger@17] ------------------------
+2026-12-19 15:53:59.753 INFO  [48306] [initializeLogger@18] Plog library initialized
+2026-12-19 15:53:59.753 INFO  [48306] [initializeLogger@19] ------------------------
+2026-12-19 15:53:59.753 INFO  [48306] [main@27] Starting dramhit
+2026-12-19 15:53:59.754 INFO  [48306] [kmercounter::Application::process@862] Hashtable type : Cas HT
+2026-12-19 15:53:59.754 INFO  [48306] [kmercounter::Application::process@913] Dropping the page cache
+2026-12-19 15:53:59.916 INFO  [48306] [kmercounter::init_uniform_dist@249] /opt/DRAMHiT/cache/uniform_seed1775762440565610239_size53687091.bin 0
+2026-12-19 15:53:59.916 INFO  [48306] [kmercounter::init_uniform_dist@256] Initializing global uniform distribution with seed 1775762440565610239, size 53687091
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::init_uniform_dist@269] Uniform dist generated. size 53687091
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 0 assigned to 0 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 1 assigned to 2 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 2 assigned to 4 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 3 assigned to 6 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 4 assigned to 8 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 5 assigned to 10 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 6 assigned to 12 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 7 assigned to 14 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 8 assigned to 16 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 9 assigned to 18 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 10 assigned to 20 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 11 assigned to 22 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 12 assigned to 24 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 13 assigned to 26 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 14 assigned to 28 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 15 assigned to 30 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 16 assigned to 32 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 17 assigned to 34 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 18 assigned to 36 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 19 assigned to 38 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 20 assigned to 40 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 21 assigned to 42 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 22 assigned to 44 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 23 assigned to 46 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 24 assigned to 48 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 25 assigned to 50 at numa node 0
+2026-12-19 15:54:00.328 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 26 assigned to 52 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 27 assigned to 54 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 28 assigned to 56 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 29 assigned to 58 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 30 assigned to 60 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 31 assigned to 62 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 32 assigned to 64 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 33 assigned to 66 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 34 assigned to 68 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 35 assigned to 70 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 36 assigned to 72 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 37 assigned to 74 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 38 assigned to 76 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 39 assigned to 78 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 40 assigned to 80 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 41 assigned to 82 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 42 assigned to 84 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 43 assigned to 86 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 44 assigned to 88 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 45 assigned to 90 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 46 assigned to 92 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 47 assigned to 94 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 48 assigned to 96 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 49 assigned to 98 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 50 assigned to 100 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 51 assigned to 102 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 52 assigned to 104 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 53 assigned to 106 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 54 assigned to 108 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 55 assigned to 110 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 56 assigned to 112 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 57 assigned to 114 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 58 assigned to 116 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 59 assigned to 118 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 60 assigned to 120 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 61 assigned to 122 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 62 assigned to 124 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@497] shard 63 assigned to 126 at numa node 0
+2026-12-19 15:54:00.329 INFO  [48306] [kmercounter::Application::spawn_shard_threads@522] total kv 53687091, num_threads 64, op per thread (per run) 838860
+2026-12-19 15:54:00.329 INFO  [48310] [kmercounter::calloc_ht@223] allocating 8 1gb pages bytes 8589934592
+2026-12-19 15:54:00.330 INFO  [48310] [kmercounter::calloc_ht@236] mmap returns 0x769540000000
+2026-12-19 15:54:00.330 INFO  [48310] [kmercounter::distribute_mem_to_nodes@117] Successfully bound 8589934592 bytes to node mask 0x4
+2026-12-19 15:54:00.330 INFO  [48310] [kmercounter::distribute_mem_to_nodes@132] addr 0x769540000000, alloc_sz 8589934592
+2026-12-19 15:54:01.371 INFO  [48310] [KVQ>::CASHashTable@141] Hashtable base: 0x769540000000 Hashtable size: 536870912, 8 GB
+2026-12-19 15:54:01.371 INFO  [48310] [KVQ>::CASHashTable@145] queue sz: 128, queue item sz: 32, find queue item sz: 16
+2026-12-19 15:54:01.372 INFO  [48315] [kmercounter::ZipfianTest::run@419] shard 6: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.372 INFO  [48316] [kmercounter::ZipfianTest::run@419] shard 7: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.372 INFO  [48363] [kmercounter::ZipfianTest::run@419] shard 54: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.372 INFO  [48346] [kmercounter::ZipfianTest::run@419] shard 37: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.372 INFO  [48362] [kmercounter::ZipfianTest::run@419] shard 53: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.372 INFO  [48342] [kmercounter::ZipfianTest::run@419] shard 33: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.372 INFO  [48306] [kmercounter::ZipfianTest::run@419] shard 0: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.372 INFO  [48359] [kmercounter::ZipfianTest::run@419] shard 50: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.372 INFO  [48317] [kmercounter::ZipfianTest::run@419] shard 8: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.372 INFO  [48353] [kmercounter::ZipfianTest::run@419] shard 44: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.372 INFO  [48326] [kmercounter::ZipfianTest::run@419] shard 17: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.373 INFO  [48310] [kmercounter::ZipfianTest::run@419] shard 1: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.373 INFO  [48369] [kmercounter::ZipfianTest::run@419] shard 60: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.373 INFO  [48319] [kmercounter::ZipfianTest::run@419] shard 10: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.373 INFO  [48314] [kmercounter::ZipfianTest::run@419] shard 5: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.373 INFO  [48371] [kmercounter::ZipfianTest::run@419] shard 62: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.373 INFO  [48372] [kmercounter::ZipfianTest::run@419] shard 63: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.373 INFO  [48370] [kmercounter::ZipfianTest::run@419] shard 61: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.373 INFO  [48336] [kmercounter::ZipfianTest::run@419] shard 27: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.373 INFO  [48311] [kmercounter::ZipfianTest::run@419] shard 2: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.373 INFO  [48313] [kmercounter::ZipfianTest::run@419] shard 4: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.373 INFO  [48335] [kmercounter::ZipfianTest::run@419] shard 26: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.373 INFO  [48324] [kmercounter::ZipfianTest::run@419] shard 15: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.373 INFO  [48322] [kmercounter::ZipfianTest::run@419] shard 13: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.373 INFO  [48330] [kmercounter::ZipfianTest::run@419] shard 21: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.373 INFO  [48333] [kmercounter::ZipfianTest::run@419] shard 24: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.373 INFO  [48332] [kmercounter::ZipfianTest::run@419] shard 23: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.373 INFO  [48331] [kmercounter::ZipfianTest::run@419] shard 22: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.373 INFO  [48334] [kmercounter::ZipfianTest::run@419] shard 25: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48318] [kmercounter::ZipfianTest::run@419] shard 9: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48365] [kmercounter::ZipfianTest::run@419] shard 56: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48325] [kmercounter::ZipfianTest::run@419] shard 16: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48368] [kmercounter::ZipfianTest::run@419] shard 59: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48367] [kmercounter::ZipfianTest::run@419] shard 58: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48312] [kmercounter::ZipfianTest::run@419] shard 3: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48366] [kmercounter::ZipfianTest::run@419] shard 57: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48323] [kmercounter::ZipfianTest::run@419] shard 14: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48321] [kmercounter::ZipfianTest::run@419] shard 12: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48341] [kmercounter::ZipfianTest::run@419] shard 32: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48328] [kmercounter::ZipfianTest::run@419] shard 19: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48345] [kmercounter::ZipfianTest::run@419] shard 36: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48344] [kmercounter::ZipfianTest::run@419] shard 35: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48327] [kmercounter::ZipfianTest::run@419] shard 18: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48320] [kmercounter::ZipfianTest::run@419] shard 11: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48343] [kmercounter::ZipfianTest::run@419] shard 34: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48340] [kmercounter::ZipfianTest::run@419] shard 31: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48329] [kmercounter::ZipfianTest::run@419] shard 20: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48339] [kmercounter::ZipfianTest::run@419] shard 30: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48347] [kmercounter::ZipfianTest::run@419] shard 38: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.374 INFO  [48337] [kmercounter::ZipfianTest::run@419] shard 28: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.375 INFO  [48338] [kmercounter::ZipfianTest::run@419] shard 29: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.375 INFO  [48349] [kmercounter::ZipfianTest::run@419] shard 40: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.375 INFO  [48351] [kmercounter::ZipfianTest::run@419] shard 42: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.375 INFO  [48350] [kmercounter::ZipfianTest::run@419] shard 41: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.375 INFO  [48352] [kmercounter::ZipfianTest::run@419] shard 43: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.375 INFO  [48348] [kmercounter::ZipfianTest::run@419] shard 39: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.375 INFO  [48355] [kmercounter::ZipfianTest::run@419] shard 46: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.375 INFO  [48356] [kmercounter::ZipfianTest::run@419] shard 47: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.375 INFO  [48354] [kmercounter::ZipfianTest::run@419] shard 45: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.375 INFO  [48357] [kmercounter::ZipfianTest::run@419] shard 48: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.375 INFO  [48360] [kmercounter::ZipfianTest::run@419] shard 51: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.375 INFO  [48361] [kmercounter::ZipfianTest::run@419] shard 52: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.375 INFO  [48358] [kmercounter::ZipfianTest::run@419] shard 49: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.375 INFO  [48364] [kmercounter::ZipfianTest::run@419] shard 55: local key partition (8388608 B) bound to node msk 0x4
+2026-12-19 15:54:01.393 INFO  [48306] [kmercounter::ZipfianTest::run@455] zipfian test insert start
+2026-12-19 15:54:01.393 INFO  [48369] [kmercounter::do_batch_insertion@128] insert key prefetch: 16 keys ahead, hint 3
+2026-12-19 15:54:02.836 INFO  [48306] [kmercounter::ZipfianTest::run@461] zipfian test insert end
+2026-12-19 15:54:02.836 INFO  [48306] [kmercounter::ZipfianTest::run@509] zipfian test find start
+2026-12-19 15:54:02.836 INFO  [48335] [kmercounter::do_batch_find@227] find key prefetch: inline, 64 keys ahead, hint 1
+2026-12-19 15:54:07.243 INFO  [48306] [kmercounter::ZipfianTest::run@517] zipfian test find end
+2026-12-19 15:54:08.157 INFO  [48306] [kmercounter::ZipfianTest::run@542] get fill 0.100
+2026-12-19 15:54:09.069 INFO  [48306] [kmercounter::free_mem@256] 0x769540000000 with sz 8589934592 unmapped
+2026-12-19 15:54:09.070 INFO  [48306] [kmercounter::print_stats@304] 
+============================================
+fill : 53687091, capacity : 536870912, fill_factor : 0.100000
+global_find_cycle : 11898861292, find_ops : 21474836400, found : 21474836400
+global_insert_cycle : 3896793194, insert_ops : 5368709100
+set_cycles : 46, get_cycles : 35, set_mops : 3719, get_mops : 4872
+============================================
+

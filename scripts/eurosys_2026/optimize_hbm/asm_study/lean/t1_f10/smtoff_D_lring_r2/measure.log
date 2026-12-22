@@ -1,0 +1,34 @@
+2026-12-22 15:17:10.746 INFO  [74100] [initializeLogger@17] ------------------------
+2026-12-22 15:17:10.746 INFO  [74100] [initializeLogger@18] Plog library initialized
+2026-12-22 15:17:10.746 INFO  [74100] [initializeLogger@19] ------------------------
+2026-12-22 15:17:10.746 INFO  [74100] [main@27] Starting dramhit
+2026-12-22 15:17:10.746 INFO  [74100] [kmercounter::Application::process@862] Hashtable type : Cas HT
+2026-12-22 15:17:10.747 INFO  [74100] [kmercounter::Application::process@913] Dropping the page cache
+2026-12-22 15:17:10.929 INFO  [74100] [kmercounter::init_uniform_dist@249] /opt/DRAMHiT/cache/uniform_seed1775762440565610239_size53687091.bin 0
+2026-12-22 15:17:10.929 INFO  [74100] [kmercounter::init_uniform_dist@256] Initializing global uniform distribution with seed 1775762440565610239, size 53687091
+2026-12-22 15:17:11.339 INFO  [74100] [kmercounter::init_uniform_dist@269] Uniform dist generated. size 53687091
+2026-12-22 15:17:11.339 INFO  [74100] [kmercounter::Application::spawn_shard_threads@497] shard 0 assigned to 0 at numa node 0
+2026-12-22 15:17:11.339 INFO  [74100] [kmercounter::Application::spawn_shard_threads@522] total kv 53687091, num_threads 1, op per thread (per run) 53687091
+2026-12-22 15:17:11.339 INFO  [74100] [kmercounter::calloc_ht@223] allocating 8 1gb pages bytes 8589934592
+2026-12-22 15:17:11.340 INFO  [74100] [kmercounter::calloc_ht@236] mmap returns 0x7583c0000000
+2026-12-22 15:17:11.340 INFO  [74100] [kmercounter::distribute_mem_to_nodes@117] Successfully bound 8589934592 bytes to node mask 0x4
+2026-12-22 15:17:11.340 INFO  [74100] [kmercounter::distribute_mem_to_nodes@132] addr 0x7583c0000000, alloc_sz 8589934592
+2026-12-22 15:17:12.340 INFO  [74100] [KVQ>::CASHashTable@154] Hashtable base: 0x7583c0000000 Hashtable size: 536870912, 8 GB
+2026-12-22 15:17:12.340 INFO  [74100] [KVQ>::CASHashTable@158] queue sz: 128, queue item sz: 32, find queue item sz: 16
+2026-12-22 15:17:12.340 INFO  [74100] [kmercounter::ZipfianTest::run@419] shard 0: local key partition (429916160 B) bound to node msk 0x4
+2026-12-22 15:17:12.719 INFO  [74100] [kmercounter::ZipfianTest::run@455] zipfian test insert start
+2026-12-22 15:17:12.719 INFO  [74100] [kmercounter::do_batch_insertion@128] insert key prefetch: 16 keys ahead, hint 3
+2026-12-22 15:17:13.724 INFO  [74100] [kmercounter::ZipfianTest::run@461] zipfian test insert end
+2026-12-22 15:17:13.724 INFO  [74100] [kmercounter::ZipfianTest::run@509] zipfian test find start
+2026-12-22 15:17:13.724 INFO  [74100] [kmercounter::do_batch_find@227] find key prefetch: inline, 64 keys ahead, hint 1
+2026-12-22 15:17:16.376 INFO  [74100] [kmercounter::ZipfianTest::run@517] zipfian test find end
+2026-12-22 15:17:17.173 INFO  [74100] [kmercounter::ZipfianTest::run@542] get fill 0.100
+2026-12-22 15:17:17.970 INFO  [74100] [kmercounter::free_mem@256] 0x7583c0000000 with sz 8589934592 unmapped
+2026-12-22 15:17:17.970 INFO  [74100] [kmercounter::print_stats@304] 
+============================================
+fill : 53687091, capacity : 536870912, fill_factor : 0.100000
+global_find_cycle : 7160521758, find_ops : 536870910, found : 536870910
+global_insert_cycle : 2712983306, insert_ops : 53687091
+set_cycles : 50, get_cycles : 13, set_mops : 53, get_mops : 202
+============================================
+

@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/opt/DRAMHiT/tools/uiCA/src/uiCA.py", line 2534, in <module>
+    main()
+  File "/opt/DRAMHiT/tools/uiCA/src/uiCA.py", line 2526, in main
+    TP = runSimulation(disas, uArchConfig, int(args.alignmentOffset), args.initPolicy, args.noMicroFusion, args.noMacroFusion, args.simpleFrontEnd,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/DRAMHiT/tools/uiCA/src/uiCA.py", line 2220, in runSimulation
+    return reportExecution(execution, instructions, frontEnd, memSys, perfEvents, roundRetired, clock, uArchConfig,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/DRAMHiT/tools/uiCA/src/uiCA.py", line 2408, in reportExecution
+    print('  {:24s} {:8.2f} {}'.format(k, v, 'of cycles' if k.endswith('_frac') else 'cycles (average)'))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to list.__format__
+Command exited with non-zero status 1
+27.12 s

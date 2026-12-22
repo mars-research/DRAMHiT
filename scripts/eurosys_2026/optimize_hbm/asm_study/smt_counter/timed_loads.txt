@@ -1,0 +1,144 @@
+### 0:p1:0
+TIMED cpu0 mean 412 tsc median 409 n 577759
+OUT cpu0 p1 pad0 296.0 Mops/s 3.4 ns/op
+  CPU0   cyc 5.40G ipc 1.00 | outst/cyc U=34.57 req 279.7 M/s W=334 cyc | cyc_with 1.00 xqfull 0.89
+  CPU64  cyc 5.41G ipc 0.14 | outst/cyc U=0.00 req 0.0 M/s W=265 cyc | cyc_with 0.00 xqfull 0.89
+### 0:p1:80
+TIMED cpu0 mean 378 tsc median 383 n 227725
+OUT cpu0 p1 pad80 116.6 Mops/s 8.6 ns/op
+  CPU0   cyc 5.40G ipc 3.85 | outst/cyc U=13.96 req 116.9 M/s W=323 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.40G ipc 0.13 | outst/cyc U=0.00 req 0.0 M/s W=323 cyc | cyc_with 0.00 xqfull 0.00
+### 0:p1:0 64:p1:0
+TIMED cpu0 mean 560 tsc median 531 n 305123
+TIMED cpu64 mean 561 tsc median 531 n 305752
+OUT cpu0 p1 pad0 156.3 Mops/s 6.4 ns/op
+OUT cpu64 p1 pad0 156.6 Mops/s 6.4 ns/op
+  CPU0   cyc 5.40G ipc 0.53 | outst/cyc U=18.24 req 137.3 M/s W=359 cyc | cyc_with 1.00 xqfull 0.93
+  CPU64  cyc 5.41G ipc 0.53 | outst/cyc U=21.66 req 137.6 M/s W=426 cyc | cyc_with 1.00 xqfull 0.93
+### 0:p0:0
+TIMED cpu0 mean 376 tsc median 377 n 421913
+OUT cpu0 p0 pad0 216.1 Mops/s 4.6 ns/op
+  CPU0   cyc 5.40G ipc 0.73 | outst/cyc U=26.78 req 217.4 M/s W=333 cyc | cyc_with 1.00 xqfull 0.01
+  CPU64  cyc 5.40G ipc 0.14 | outst/cyc U=2.11 req 0.1 M/s W=94909 cyc | cyc_with 0.97 xqfull 0.01
+### 0:p0:0 64:p0:0
+TIMED cpu0 mean 400 tsc median 389 n 256666
+TIMED cpu64 mean 401 tsc median 389 n 257078
+OUT cpu0 p0 pad0 131.5 Mops/s 7.6 ns/op
+OUT cpu64 p0 pad0 131.7 Mops/s 7.6 ns/op
+  CPU0   cyc 5.40G ipc 0.44 | outst/cyc U=21.90 req 132.0 M/s W=448 cyc | cyc_with 1.00 xqfull 0.69
+  CPU64  cyc 5.41G ipc 0.44 | outst/cyc U=30.19 req 132.3 M/s W=617 cyc | cyc_with 1.00 xqfull 0.69
+### 0:p0:80
+TIMED cpu0 mean 378 tsc median 381 n 212128
+OUT cpu0 p0 pad80 108.7 Mops/s 9.2 ns/op
+  CPU0   cyc 5.40G ipc 3.59 | outst/cyc U=13.67 req 109.1 M/s W=338 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.40G ipc 0.13 | outst/cyc U=1.29 req 0.1 M/s W=58223 cyc | cyc_with 0.83 xqfull 0.00
+### 0:p0:80 64:p0:80
+TIMED cpu0 mean 406 tsc median 395 n 101418
+TIMED cpu64 mean 406 tsc median 395 n 101549
+OUT cpu0 p0 pad80 52.0 Mops/s 19.2 ns/op
+OUT cpu64 p0 pad80 52.0 Mops/s 19.2 ns/op
+  CPU0   cyc 5.40G ipc 1.72 | outst/cyc U=13.71 req 52.3 M/s W=709 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.41G ipc 1.72 | outst/cyc U=34.74 req 52.4 M/s W=1794 cyc | cyc_with 1.00 xqfull 0.00
+### 0:p1:80 64:p1:80
+TIMED cpu0 mean 410 tsc median 395 n 113314
+TIMED cpu64 mean 408 tsc median 395 n 113482
+OUT cpu0 p1 pad80 58.0 Mops/s 17.2 ns/op
+OUT cpu64 p1 pad80 58.1 Mops/s 17.2 ns/op
+  CPU0   cyc 5.41G ipc 1.92 | outst/cyc U=9.88 req 58.3 M/s W=458 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.41G ipc 1.92 | outst/cyc U=7.76 req 58.3 M/s W=359 cyc | cyc_with 1.00 xqfull 0.00
+### 0:p1:0
+TIMED cpu0 mean 409 tsc median 407 n 580008
+OUT cpu0 p1 pad0 297.1 Mops/s 3.4 ns/op
+  CPU0   cyc 5.40G ipc 1.00 | outst/cyc U=34.57 req 279.4 M/s W=334 cyc | cyc_with 1.00 xqfull 0.89
+  CPU64  cyc 5.41G ipc 0.14 | outst/cyc U=0.00 req 0.0 M/s W=269 cyc | cyc_with 0.00 xqfull 0.89
+### 0:p1:80
+TIMED cpu0 mean 380 tsc median 383 n 227615
+OUT cpu0 p1 pad80 116.6 Mops/s 8.6 ns/op
+  CPU0   cyc 5.40G ipc 3.85 | outst/cyc U=13.97 req 116.9 M/s W=323 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.41G ipc 0.13 | outst/cyc U=0.00 req 0.0 M/s W=318 cyc | cyc_with 0.00 xqfull 0.00
+### 0:p1:0 64:p1:0
+TIMED cpu0 mean 562 tsc median 531 n 304998
+TIMED cpu64 mean 561 tsc median 531 n 305655
+OUT cpu0 p1 pad0 156.2 Mops/s 6.4 ns/op
+OUT cpu64 p1 pad0 156.6 Mops/s 6.4 ns/op
+  CPU0   cyc 5.40G ipc 0.52 | outst/cyc U=19.01 req 137.2 M/s W=374 cyc | cyc_with 1.00 xqfull 0.93
+  CPU64  cyc 5.41G ipc 0.53 | outst/cyc U=19.83 req 137.6 M/s W=390 cyc | cyc_with 1.00 xqfull 0.93
+### 0:p0:0
+TIMED cpu0 mean 373 tsc median 377 n 422651
+OUT cpu0 p0 pad0 216.5 Mops/s 4.6 ns/op
+  CPU0   cyc 5.40G ipc 0.73 | outst/cyc U=26.89 req 218.0 M/s W=333 cyc | cyc_with 1.00 xqfull 0.01
+  CPU64  cyc 5.41G ipc 0.14 | outst/cyc U=0.83 req 0.1 M/s W=37393 cyc | cyc_with 0.75 xqfull 0.01
+### 0:p0:0 64:p0:0
+TIMED cpu0 mean 401 tsc median 389 n 256637
+TIMED cpu64 mean 402 tsc median 389 n 257021
+OUT cpu0 p0 pad0 131.5 Mops/s 7.6 ns/op
+OUT cpu64 p0 pad0 131.7 Mops/s 7.6 ns/op
+  CPU0   cyc 5.41G ipc 0.44 | outst/cyc U=25.60 req 132.1 M/s W=524 cyc | cyc_with 1.00 xqfull 0.69
+  CPU64  cyc 5.41G ipc 0.44 | outst/cyc U=28.50 req 132.3 M/s W=583 cyc | cyc_with 1.00 xqfull 0.69
+### 0:p0:80
+TIMED cpu0 mean 378 tsc median 381 n 212284
+OUT cpu0 p0 pad80 108.7 Mops/s 9.2 ns/op
+  CPU0   cyc 5.41G ipc 3.60 | outst/cyc U=13.14 req 109.4 M/s W=325 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.41G ipc 0.13 | outst/cyc U=2.43 req 0.1 M/s W=110781 cyc | cyc_with 0.84 xqfull 0.00
+### 0:p0:80 64:p0:80
+TIMED cpu0 mean 408 tsc median 395 n 101399
+TIMED cpu64 mean 406 tsc median 395 n 101562
+OUT cpu0 p0 pad80 51.9 Mops/s 19.3 ns/op
+OUT cpu64 p0 pad80 52.0 Mops/s 19.2 ns/op
+  CPU0   cyc 5.41G ipc 1.72 | outst/cyc U=10.44 req 52.3 M/s W=540 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.41G ipc 1.72 | outst/cyc U=40.33 req 52.3 M/s W=2083 cyc | cyc_with 1.00 xqfull 0.00
+### 0:p1:80 64:p1:80
+TIMED cpu0 mean 408 tsc median 395 n 113305
+TIMED cpu64 mean 407 tsc median 395 n 113485
+OUT cpu0 p1 pad80 58.0 Mops/s 17.2 ns/op
+OUT cpu64 p1 pad80 58.1 Mops/s 17.2 ns/op
+  CPU0   cyc 5.41G ipc 1.92 | outst/cyc U=7.51 req 58.3 M/s W=348 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.41G ipc 1.92 | outst/cyc U=8.96 req 58.4 M/s W=415 cyc | cyc_with 1.00 xqfull 0.00
+### 0:p1:0
+TIMED cpu0 mean 411 tsc median 407 n 580431
+OUT cpu0 p1 pad0 297.3 Mops/s 3.4 ns/op
+  CPU0   cyc 5.40G ipc 1.00 | outst/cyc U=34.57 req 279.4 M/s W=334 cyc | cyc_with 1.00 xqfull 0.89
+  CPU64  cyc 5.40G ipc 0.14 | outst/cyc U=0.00 req 0.0 M/s W=269 cyc | cyc_with 0.00 xqfull 0.89
+### 0:p1:80
+TIMED cpu0 mean 379 tsc median 383 n 227762
+OUT cpu0 p1 pad80 116.7 Mops/s 8.6 ns/op
+  CPU0   cyc 5.40G ipc 3.85 | outst/cyc U=13.97 req 117.0 M/s W=322 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.41G ipc 0.13 | outst/cyc U=0.00 req 0.0 M/s W=315 cyc | cyc_with 0.00 xqfull 0.00
+### 0:p1:0 64:p1:0
+TIMED cpu0 mean 562 tsc median 529 n 305089
+TIMED cpu64 mean 561 tsc median 531 n 305774
+OUT cpu0 p1 pad0 156.3 Mops/s 6.4 ns/op
+OUT cpu64 p1 pad0 156.6 Mops/s 6.4 ns/op
+  CPU0   cyc 5.40G ipc 0.53 | outst/cyc U=18.79 req 137.2 M/s W=370 cyc | cyc_with 1.00 xqfull 0.93
+  CPU64  cyc 5.40G ipc 0.53 | outst/cyc U=18.67 req 137.6 M/s W=367 cyc | cyc_with 1.00 xqfull 0.93
+### 0:p0:0
+TIMED cpu0 mean 374 tsc median 377 n 422231
+OUT cpu0 p0 pad0 216.3 Mops/s 4.6 ns/op
+  CPU0   cyc 5.40G ipc 0.73 | outst/cyc U=26.53 req 217.8 M/s W=329 cyc | cyc_with 1.00 xqfull 0.01
+  CPU64  cyc 5.41G ipc 0.14 | outst/cyc U=0.71 req 0.1 M/s W=32069 cyc | cyc_with 0.55 xqfull 0.01
+### 0:p0:0 64:p0:0
+TIMED cpu0 mean 400 tsc median 387 n 256506
+TIMED cpu64 mean 403 tsc median 389 n 256882
+OUT cpu0 p0 pad0 131.4 Mops/s 7.6 ns/op
+OUT cpu64 p0 pad0 131.6 Mops/s 7.6 ns/op
+  CPU0   cyc 5.40G ipc 0.44 | outst/cyc U=35.90 req 131.9 M/s W=735 cyc | cyc_with 1.00 xqfull 0.69
+  CPU64  cyc 5.41G ipc 0.44 | outst/cyc U=18.77 req 132.2 M/s W=384 cyc | cyc_with 1.00 xqfull 0.69
+### 0:p0:80
+TIMED cpu0 mean 379 tsc median 381 n 212312
+OUT cpu0 p0 pad80 108.8 Mops/s 9.2 ns/op
+  CPU0   cyc 5.40G ipc 3.60 | outst/cyc U=13.01 req 109.2 M/s W=322 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.40G ipc 0.13 | outst/cyc U=0.00 req 0.1 M/s W=149 cyc | cyc_with 0.00 xqfull 0.00
+### 0:p0:80 64:p0:80
+TIMED cpu0 mean 406 tsc median 395 n 101417
+TIMED cpu64 mean 406 tsc median 395 n 101544
+OUT cpu0 p0 pad80 51.9 Mops/s 19.2 ns/op
+OUT cpu64 p0 pad80 52.0 Mops/s 19.2 ns/op
+  CPU0   cyc 5.41G ipc 1.72 | outst/cyc U=7.91 req 52.3 M/s W=409 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.41G ipc 1.72 | outst/cyc U=47.95 req 52.3 M/s W=2477 cyc | cyc_with 1.00 xqfull 0.00
+### 0:p1:80 64:p1:80
+TIMED cpu0 mean 408 tsc median 395 n 113290
+TIMED cpu64 mean 407 tsc median 395 n 113500
+OUT cpu0 p1 pad80 58.0 Mops/s 17.2 ns/op
+OUT cpu64 p1 pad80 58.1 Mops/s 17.2 ns/op
+  CPU0   cyc 5.41G ipc 1.92 | outst/cyc U=8.77 req 58.3 M/s W=407 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.41G ipc 1.92 | outst/cyc U=7.98 req 58.4 M/s W=370 cyc | cyc_with 1.00 xqfull 0.00

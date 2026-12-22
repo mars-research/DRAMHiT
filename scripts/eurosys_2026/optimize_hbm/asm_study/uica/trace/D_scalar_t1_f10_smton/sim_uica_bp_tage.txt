@@ -1,0 +1,77 @@
+Execution: 1130 rounds, 200000 instructions (176.99 per round), 74625 cycles in total
+Throughput (in cycles per round, rounds 566..1129): 59.48
+
+Mispredicts: 0.2784 per round (penalty 13, resolve wait 30.0 cycles, front-end stall 11.68 cycles per round)
+
+Branches:
+  127  jnz 0x44e                        executed     1130  taken   3.1%
+  154  jnz 0x3c5                        executed     1130  taken   4.5%
+  222  jnz 0xfffffffffffffd49           executed     1129  taken  93.7%
+   73  jnz 0x558                        executed     1129  taken   4.2%
+  100  jnz 0x4d7                        executed     1129  taken   5.0%
+  236  call 0xbf07                      executed       71  taken   0.0%
+  244  call 0xbee8                      executed       71  taken   0.0%
+  247  call 0xfffffffffffc9e6b          executed       71  taken   0.0%
+  251  jz 0x202                         executed       71  taken 100.0%
+  388  ret                              executed       71  taken 100.0%
+   24  jb 0x700                         executed       71  taken   0.0%
+   36  call 0xc24a                      executed       71  taken   0.0%
+   40  call 0xfffffffffffca1c8          executed       71  taken   0.0%
+   47  jz 0x68d                         executed       71  taken   0.0%
+  400  jnz 0x1aa                        executed       35  taken   2.9%
+  402  jmp 0xfffffffffffffbaf           executed       34  taken 100.0%
+  407  jnz 0x16a                        executed       57  taken   1.8%
+  409  jmp 0xfffffffffffffb26           executed       56  taken 100.0%
+  413  jz 0xfffffffffffffaab            executed       47  taken  89.4%
+  492  jnz 0x55                         executed        1  taken   0.0%
+  494  jmp 0xfffffffffffff9bd           executed        1  taken 100.0%
+  393  jnz 0x1ba                        executed       51  taken   0.0%
+  395  jmp 0xfffffffffffffc38           executed       51  taken 100.0%
+  500  jnz 0xd                          executed        1  taken   0.0%
+  502  jmp 0xfffffffffffffa06           executed        1  taken 100.0%
+  416  jz 0xfffffffffffffa9d            executed        5  taken 100.0%
+
+Memory model (564 rounds in the measured window):
+  ld_L1                      46.277 per round
+  ld_SB                       0.144 per round
+  pft0_L2                     4.000 per round
+  pft2_MEM                    2.190 per round
+  pft2_MEM*                   1.807 per round
+  LBFull_frac                  0.00 of cycles
+  RBFull_frac                  0.35 of cycles
+  RSFull_frac                  0.00 of cycles
+  SBFull_frac                  0.00 of cycles
+  U                           22.76 cycles (average)
+  W                          338.28 cycles (average)
+  blocked_mean                 0.00 cycles (average)
+  disp_inv                     0.05 cycles (average)
+  disp_inv_lag                 1.00 cycles (average)
+  fb_free_no_waiter            0.36 cycles (average)
+  fb_free_replay_in_transit     0.00 cycles (average)
+  fb_free_waiters_blocked      0.00 cycles (average)
+  fb_full_frac                 0.64 of cycles
+  fb_mean                     15.36 cycles (average)
+  fb_mean_direct              13.70 cycles (average)
+  fb_mean_replay               1.65 cycles (average)
+  fb_sig_frac                  0.64 of cycles
+  fb_sig_periods_per_cycle     0.06 cycles (average)
+  fb_wait_frac                 0.00 of cycles
+  grant_oldest                 0.84 cycles (average)
+  grant_rank_mean              0.45 cycles (average)
+  pft0_H                      22.00 cycles (average)
+  pft0_H_d                    22.00 cycles (average)
+  pft0_H_o                    22.00 cycles (average)
+  pft0_k                      61.16 cycles (average)
+Traceback (most recent call last):
+  File "/opt/DRAMHiT/tools/uiCA/src/uiCA.py", line 2601, in <module>
+    main()
+  File "/opt/DRAMHiT/tools/uiCA/src/uiCA.py", line 2592, in main
+    TP = runSimulation(disas, uArchConfig, int(args.alignmentOffset), args.initPolicy, args.noMicroFusion, args.noMacroFusion, args.simpleFrontEnd,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/DRAMHiT/tools/uiCA/src/uiCA.py", line 2266, in runSimulation
+    return reportExecution(execution, instructions, frontEnd, memSys, perfEvents, roundRetired, clock, uArchConfig,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/DRAMHiT/tools/uiCA/src/uiCA.py", line 2470, in reportExecution
+    print('  {:24s} {:8.2f} {}'.format(k, v, 'of cycles' if k.endswith('_frac') else 'cycles (average)'))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to list.__format__

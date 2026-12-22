@@ -1,0 +1,144 @@
+### 0:t1:0
+OUT cpu0 t1 pad0 297.6 Mops/s 3.4 ns/op
+  CPU0   cyc 5.40G ipc 1.00 | outst/cyc U=35.03 req 283.5 M/s W=334 cyc | cyc_with 1.00 xqfull 0.92
+  CPU64  cyc 5.40G ipc 0.14 | outst/cyc U=0.00 req 0.0 M/s W=319 cyc | cyc_with 0.00 xqfull 0.92
+### 0:t1:0 64:spin:0
+OUT cpu0 t1 pad0 295.3 Mops/s 3.4 ns/op
+OUT cpu64 spin pad0 1897.9 Mops/s 0.5 ns/op
+  CPU0   cyc 5.40G ipc 0.99 | outst/cyc U=35.11 req 284.0 M/s W=334 cyc | cyc_with 1.00 xqfull 0.92
+  CPU64  cyc 5.41G ipc 3.50 | outst/cyc U=25.77 req 0.0 M/s W=4690185 cyc | cyc_with 0.98 xqfull 0.92
+### 0:spin:0 64:t1:0
+OUT cpu0 spin pad0 1942.5 Mops/s 0.5 ns/op
+OUT cpu64 t1 pad0 295.4 Mops/s 3.4 ns/op
+  CPU0   cyc 5.40G ipc 3.60 | outst/cyc U=25.38 req 0.0 M/s W=2962744 cyc | cyc_with 1.00 xqfull 0.92
+  CPU64  cyc 5.41G ipc 0.99 | outst/cyc U=35.08 req 284.5 M/s W=333 cyc | cyc_with 1.00 xqfull 0.92
+### 0:t1:0 64:pause:0
+OUT cpu0 t1 pad0 298.4 Mops/s 3.4 ns/op
+OUT cpu64 pause pad0 55.5 Mops/s 18.0 ns/op
+  CPU0   cyc 5.40G ipc 1.00 | outst/cyc U=35.24 req 284.1 M/s W=335 cyc | cyc_with 1.00 xqfull 0.92
+  CPU64  cyc 5.40G ipc 0.11 | outst/cyc U=18.04 req 0.0 M/s W=2925011 cyc | cyc_with 1.00 xqfull 0.92
+### 0:chase:0
+OUT cpu0 chase pad0 7.5 Mops/s 132.8 ns/op
+  CPU0   cyc 5.40G ipc 0.01 | outst/cyc U=0.94 req 7.5 M/s W=336 cyc | cyc_with 0.94 xqfull 0.00
+  CPU64  cyc 5.40G ipc 0.15 | outst/cyc U=0.00 req 0.0 M/s W=378 cyc | cyc_with 0.00 xqfull 0.00
+### 0:chase:0 64:spin:0
+OUT cpu0 chase pad0 7.5 Mops/s 133.3 ns/op
+OUT cpu64 spin pad0 1351.0 Mops/s 0.7 ns/op
+  CPU0   cyc 5.41G ipc 0.01 | outst/cyc U=0.94 req 7.5 M/s W=337 cyc | cyc_with 0.94 xqfull 0.00
+  CPU64  cyc 5.41G ipc 2.51 | outst/cyc U=0.00 req 0.0 M/s W=519 cyc | cyc_with 0.00 xqfull 0.00
+### 0:chase:0 64:chase:0
+OUT cpu0 chase pad0 7.3 Mops/s 137.5 ns/op
+OUT cpu64 chase pad0 7.3 Mops/s 137.3 ns/op
+  CPU0   cyc 5.40G ipc 0.01 | outst/cyc U=0.94 req 7.3 M/s W=348 cyc | cyc_with 0.94 xqfull 0.00
+  CPU64  cyc 5.40G ipc 0.01 | outst/cyc U=0.94 req 7.3 M/s W=348 cyc | cyc_with 0.94 xqfull 0.00
+### 0:t1:0 64:chase:0
+OUT cpu0 t1 pad0 271.8 Mops/s 3.7 ns/op
+OUT cpu64 chase pad0 5.9 Mops/s 168.9 ns/op
+  CPU0   cyc 5.40G ipc 0.92 | outst/cyc U=49.03 req 272.3 M/s W=486 cyc | cyc_with 1.00 xqfull 0.81
+  CPU64  cyc 5.41G ipc 0.01 | outst/cyc U=2.12 req 6.1 M/s W=941 cyc | cyc_with 0.91 xqfull 0.81
+### 0:t1:80 64:chase:0
+OUT cpu0 t1 pad80 122.4 Mops/s 8.2 ns/op
+OUT cpu64 chase pad0 7.1 Mops/s 140.4 ns/op
+  CPU0   cyc 5.41G ipc 4.06 | outst/cyc U=37.65 req 123.3 M/s W=826 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.41G ipc 0.01 | outst/cyc U=5.72 req 7.3 M/s W=2130 cyc | cyc_with 0.99 xqfull 0.00
+### 0:t1:0 64:t1:0
+OUT cpu0 t1 pad0 155.7 Mops/s 6.4 ns/op
+OUT cpu64 t1 pad0 156.1 Mops/s 6.4 ns/op
+  CPU0   cyc 5.41G ipc 0.52 | outst/cyc U=18.77 req 137.5 M/s W=369 cyc | cyc_with 1.00 xqfull 0.94
+  CPU64  cyc 5.41G ipc 0.52 | outst/cyc U=19.19 req 137.8 M/s W=376 cyc | cyc_with 1.00 xqfull 0.94
+### 0:t0:0 64:t0:0
+OUT cpu0 t0 pad0 131.9 Mops/s 7.6 ns/op
+OUT cpu64 t0 pad0 132.2 Mops/s 7.6 ns/op
+  CPU0   cyc 5.41G ipc 0.44 | outst/cyc U=36.32 req 132.6 M/s W=741 cyc | cyc_with 1.00 xqfull 0.70
+  CPU64  cyc 5.41G ipc 0.44 | outst/cyc U=21.13 req 132.8 M/s W=430 cyc | cyc_with 1.00 xqfull 0.70
+### 0:t0:80
+OUT cpu0 t0 pad80 110.5 Mops/s 9.1 ns/op
+  CPU0   cyc 5.40G ipc 3.65 | outst/cyc U=13.42 req 110.9 M/s W=327 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.40G ipc 0.13 | outst/cyc U=0.09 req 0.1 M/s W=4130 cyc | cyc_with 0.09 xqfull 0.00
+### 0:t0:80 64:spin:0
+OUT cpu0 t0 pad80 83.7 Mops/s 11.9 ns/op
+OUT cpu64 spin pad0 1339.3 Mops/s 0.7 ns/op
+  CPU0   cyc 5.41G ipc 2.77 | outst/cyc U=10.66 req 84.2 M/s W=342 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.41G ipc 2.49 | outst/cyc U=46.35 req 0.1 M/s W=857417 cyc | cyc_with 1.00 xqfull 0.00
+### 0:t0:80 64:t0:80
+OUT cpu0 t0 pad80 64.3 Mops/s 15.5 ns/op
+OUT cpu64 t0 pad80 64.4 Mops/s 15.5 ns/op
+  CPU0   cyc 5.41G ipc 2.13 | outst/cyc U=9.11 req 64.7 M/s W=381 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.41G ipc 2.13 | outst/cyc U=49.50 req 64.8 M/s W=2066 cyc | cyc_with 1.00 xqfull 0.00
+### 0:t1:80 64:t1:80
+OUT cpu0 t1 pad80 51.6 Mops/s 19.4 ns/op
+OUT cpu64 t1 pad80 51.7 Mops/s 19.3 ns/op
+  CPU0   cyc 5.41G ipc 1.71 | outst/cyc U=6.53 req 51.8 M/s W=341 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.41G ipc 1.71 | outst/cyc U=9.56 req 51.9 M/s W=498 cyc | cyc_with 1.00 xqfull 0.00
+### 0:t1:0
+OUT cpu0 t1 pad0 297.6 Mops/s 3.4 ns/op
+  CPU0   cyc 5.40G ipc 1.00 | outst/cyc U=35.04 req 283.2 M/s W=334 cyc | cyc_with 1.00 xqfull 0.92
+  CPU64  cyc 5.40G ipc 0.14 | outst/cyc U=0.00 req 0.0 M/s W=327 cyc | cyc_with 0.00 xqfull 0.92
+### 0:t1:0 64:spin:0
+OUT cpu0 t1 pad0 295.0 Mops/s 3.4 ns/op
+OUT cpu64 spin pad0 1893.2 Mops/s 0.5 ns/op
+  CPU0   cyc 5.41G ipc 0.99 | outst/cyc U=35.34 req 284.4 M/s W=336 cyc | cyc_with 1.00 xqfull 0.92
+  CPU64  cyc 5.41G ipc 3.51 | outst/cyc U=11.98 req 0.0 M/s W=1924827 cyc | cyc_with 0.95 xqfull 0.92
+### 0:spin:0 64:t1:0
+OUT cpu0 spin pad0 1904.0 Mops/s 0.5 ns/op
+OUT cpu64 t1 pad0 294.8 Mops/s 3.4 ns/op
+  CPU0   cyc 5.41G ipc 3.53 | outst/cyc U=20.51 req 0.0 M/s W=2512815 cyc | cyc_with 0.96 xqfull 0.92
+  CPU64  cyc 5.41G ipc 0.99 | outst/cyc U=35.16 req 284.2 M/s W=334 cyc | cyc_with 1.00 xqfull 0.92
+### 0:t1:0 64:pause:0
+OUT cpu0 t1 pad0 298.2 Mops/s 3.4 ns/op
+OUT cpu64 pause pad0 55.5 Mops/s 18.0 ns/op
+  CPU0   cyc 5.41G ipc 1.00 | outst/cyc U=35.20 req 284.3 M/s W=335 cyc | cyc_with 1.00 xqfull 0.92
+  CPU64  cyc 5.41G ipc 0.11 | outst/cyc U=23.75 req 0.0 M/s W=4180405 cyc | cyc_with 0.94 xqfull 0.92
+### 0:chase:0
+OUT cpu0 chase pad0 7.5 Mops/s 132.7 ns/op
+  CPU0   cyc 5.40G ipc 0.01 | outst/cyc U=0.94 req 7.6 M/s W=336 cyc | cyc_with 0.94 xqfull 0.00
+  CPU64  cyc 5.40G ipc 0.15 | outst/cyc U=0.00 req 0.0 M/s W=390 cyc | cyc_with 0.00 xqfull 0.00
+### 0:chase:0 64:spin:0
+OUT cpu0 chase pad0 7.5 Mops/s 133.4 ns/op
+OUT cpu64 spin pad0 1348.7 Mops/s 0.7 ns/op
+  CPU0   cyc 5.41G ipc 0.01 | outst/cyc U=0.94 req 7.5 M/s W=338 cyc | cyc_with 0.94 xqfull 0.00
+  CPU64  cyc 5.41G ipc 2.51 | outst/cyc U=0.00 req 0.0 M/s W=412 cyc | cyc_with 0.00 xqfull 0.00
+### 0:chase:0 64:chase:0
+OUT cpu0 chase pad0 7.3 Mops/s 137.5 ns/op
+OUT cpu64 chase pad0 7.3 Mops/s 137.0 ns/op
+  CPU0   cyc 5.41G ipc 0.01 | outst/cyc U=0.94 req 7.3 M/s W=348 cyc | cyc_with 0.94 xqfull 0.00
+  CPU64  cyc 5.41G ipc 0.01 | outst/cyc U=0.94 req 7.3 M/s W=347 cyc | cyc_with 0.94 xqfull 0.00
+### 0:t1:0 64:chase:0
+OUT cpu0 t1 pad0 272.0 Mops/s 3.7 ns/op
+OUT cpu64 chase pad0 5.9 Mops/s 168.8 ns/op
+  CPU0   cyc 5.41G ipc 0.92 | outst/cyc U=36.18 req 272.6 M/s W=359 cyc | cyc_with 1.00 xqfull 0.81
+  CPU64  cyc 5.41G ipc 0.01 | outst/cyc U=44.86 req 6.1 M/s W=19933 cyc | cyc_with 1.00 xqfull 0.81
+### 0:t1:80 64:chase:0
+OUT cpu0 t1 pad80 122.1 Mops/s 8.2 ns/op
+OUT cpu64 chase pad0 7.1 Mops/s 140.1 ns/op
+  CPU0   cyc 5.41G ipc 4.05 | outst/cyc U=37.14 req 123.0 M/s W=817 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.41G ipc 0.01 | outst/cyc U=4.64 req 7.3 M/s W=1727 cyc | cyc_with 0.99 xqfull 0.00
+### 0:t1:0 64:t1:0
+OUT cpu0 t1 pad0 155.5 Mops/s 6.4 ns/op
+OUT cpu64 t1 pad0 155.9 Mops/s 6.4 ns/op
+  CPU0   cyc 5.40G ipc 0.52 | outst/cyc U=18.44 req 137.3 M/s W=363 cyc | cyc_with 1.00 xqfull 0.94
+  CPU64  cyc 5.41G ipc 0.52 | outst/cyc U=18.20 req 137.8 M/s W=357 cyc | cyc_with 1.00 xqfull 0.94
+### 0:t0:0 64:t0:0
+OUT cpu0 t0 pad0 132.1 Mops/s 7.6 ns/op
+OUT cpu64 t0 pad0 132.3 Mops/s 7.6 ns/op
+  CPU0   cyc 5.40G ipc 0.44 | outst/cyc U=17.74 req 132.5 M/s W=361 cyc | cyc_with 1.00 xqfull 0.71
+  CPU64  cyc 5.41G ipc 0.44 | outst/cyc U=38.98 req 132.9 M/s W=793 cyc | cyc_with 1.00 xqfull 0.71
+### 0:t0:80
+OUT cpu0 t0 pad80 111.0 Mops/s 9.0 ns/op
+  CPU0   cyc 5.40G ipc 3.67 | outst/cyc U=13.28 req 111.4 M/s W=322 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.40G ipc 0.13 | outst/cyc U=0.18 req 0.1 M/s W=8097 cyc | cyc_with 0.18 xqfull 0.00
+### 0:t0:80 64:spin:0
+OUT cpu0 t0 pad80 83.7 Mops/s 11.9 ns/op
+OUT cpu64 spin pad0 1339.1 Mops/s 0.7 ns/op
+  CPU0   cyc 5.40G ipc 2.77 | outst/cyc U=11.89 req 84.1 M/s W=382 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.41G ipc 2.49 | outst/cyc U=40.69 req 0.1 M/s W=749820 cyc | cyc_with 0.99 xqfull 0.00
+### 0:t0:80 64:t0:80
+OUT cpu0 t0 pad80 64.3 Mops/s 15.6 ns/op
+OUT cpu64 t0 pad80 64.4 Mops/s 15.5 ns/op
+  CPU0   cyc 5.40G ipc 2.13 | outst/cyc U=14.86 req 64.6 M/s W=622 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.41G ipc 2.13 | outst/cyc U=36.18 req 64.7 M/s W=1511 cyc | cyc_with 1.00 xqfull 0.00
+### 0:t1:80 64:t1:80
+OUT cpu0 t1 pad80 51.6 Mops/s 19.4 ns/op
+OUT cpu64 t1 pad80 51.7 Mops/s 19.3 ns/op
+  CPU0   cyc 5.40G ipc 1.71 | outst/cyc U=8.86 req 51.7 M/s W=463 cyc | cyc_with 1.00 xqfull 0.00
+  CPU64  cyc 5.41G ipc 1.71 | outst/cyc U=7.41 req 51.9 M/s W=386 cyc | cyc_with 1.00 xqfull 0.00

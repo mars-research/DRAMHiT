@@ -1,0 +1,76 @@
+Execution: 1119 rounds, 200000 instructions (178.73 per round), 59346 cycles in total
+Throughput (in cycles per round, rounds 560..1118): 48.85
+
+Branches:
+  222  jnz 0xfffffffffffffd49           executed     1117  taken  93.7%
+   73  jnz 0x558                        executed     1117  taken  20.9%
+  100  jnz 0x4d7                        executed     1116  taken  22.8%
+  127  jnz 0x44e                        executed     1116  taken  20.9%
+  154  jnz 0x3c5                        executed     1116  taken  19.3%
+  413  jz 0xfffffffffffffaab            executed      233  taken  86.7%
+  400  jnz 0x1aa                        executed      233  taken   8.2%
+  402  jmp 0xfffffffffffffbaf           executed      214  taken 100.0%
+  393  jnz 0x1ba                        executed      215  taken  14.9%
+  395  jmp 0xfffffffffffffc38           executed      183  taken 100.0%
+  407  jnz 0x16a                        executed      254  taken  12.2%
+  409  jmp 0xfffffffffffffb26           executed      223  taken 100.0%
+  236  call 0xbf07                      executed       70  taken   0.0%
+  244  call 0xbee8                      executed       70  taken   0.0%
+  247  call 0xfffffffffffc9e6b          executed       70  taken   0.0%
+  251  jz 0x202                         executed       70  taken 100.0%
+  388  ret                              executed       70  taken 100.0%
+   24  jb 0x700                         executed       70  taken   0.0%
+   36  call 0xc24a                      executed       70  taken   0.0%
+   40  call 0xfffffffffffca1c8          executed       70  taken   0.0%
+   47  jz 0x68d                         executed       70  taken   0.0%
+  492  jnz 0x55                         executed       31  taken  12.9%
+  494  jmp 0xfffffffffffff9bd           executed       27  taken 100.0%
+  496  jnz 0x31                         executed       32  taken   9.4%
+  498  jmp 0xfffffffffffffa7f           executed       29  taken 100.0%
+  416  jz 0xfffffffffffffa9d            executed       31  taken  90.3%
+  512  jnz 0x16                         executed        4  taken   0.0%
+  514  jmp 0xfffffffffffff965           executed        4  taken 100.0%
+  500  jnz 0xd                          executed       19  taken   5.3%
+  502  jmp 0xfffffffffffffa06           executed       18  taken 100.0%
+  419  jz 0xfffffffffffffa8d            executed        3  taken  66.7%
+  504  jnz 0x112                        executed        1  taken   0.0%
+  506  jmp 0xfffffffffffff9f2           executed        1  taken 100.0%
+  508  jnz 0x1d1                        executed        3  taken   0.0%
+  510  jmp 0xfffffffffffffa47           executed        3  taken 100.0%
+  421  jz 0x18e                         executed        1  taken   0.0%
+  423  jz 0x185                         executed        1  taken   0.0%
+  425  jz 0x17c                         executed        1  taken   0.0%
+  427  jz 0x170                         executed        1  taken   0.0%
+  444  jmp 0xfffffffffffff9ba           executed        1  taken 100.0%
+
+Memory model (559 rounds in the measured window):
+  ld_L1                      46.055 per round
+  ld_SB                       0.250 per round
+  pft0_L2                     3.989 per round
+  pft2_MEM                    1.728 per round
+  pft2_MEM*                   2.259 per round
+  LBFull_frac                  0.00 of cycles
+  RBFull_frac                  0.40 of cycles
+  RSFull_frac                  0.00 of cycles
+  SBFull_frac                  0.00 of cycles
+  U                           27.41 cycles (average)
+  W                          336.34 cycles (average)
+  blocked_mean                 0.00 cycles (average)
+  disp_inv                     0.05 cycles (average)
+  disp_inv_lag                 1.00 cycles (average)
+  fb_free_no_waiter            0.28 cycles (average)
+  fb_free_replay_in_transit     0.00 cycles (average)
+  fb_free_waiters_blocked      0.00 cycles (average)
+  fb_full_frac                 0.72 of cycles
+  fb_mean                     15.64 cycles (average)
+  fb_mean_direct              13.35 cycles (average)
+  fb_mean_replay               2.29 cycles (average)
+  fb_sig_frac                  0.72 of cycles
+  fb_sig_periods_per_cycle     0.07 cycles (average)
+  fb_wait_frac                 0.00 of cycles
+  grant_oldest                 0.75 cycles (average)
+  grant_rank_mean              1.82 cycles (average)
+  pft0_H                      22.00 cycles (average)
+  pft0_H_d                    22.00 cycles (average)
+  pft0_H_o                    22.00 cycles (average)
+  pft0_k                      94.84 cycles (average)

@@ -1,0 +1,25 @@
+{
+ "window_s": 2.2,
+ "find_phase_s": 4.29,
+ "dramhit": {
+  "set_cycles": 45,
+  "get_cycles": 34,
+  "set_mops": 3777,
+  "get_mops": 5008,
+  "find_ops": 21474836400,
+  "found": 21474836400
+ },
+ "find_Mops": 5009.3,
+ "core_GHz": 2.162,
+ "cycles_per_find_per_thread": 48.81,
+ "instr_per_find": 59.08,
+ "mispredicts_per_find": 0.003,
+ "IPC": 1.21,
+ "pkg0_W": 351.1,
+ "pkg_W_all": {
+  "S0": 351.1,
+  "S1": 306.5
+ },
+ "HBM_rd_GBps": 355.1,
+ "HBM_rd_lines_per_find": 1.108
+}

@@ -1,0 +1,7 @@
+{
+ "find_batch_cycle_share": 0.846,
+ "find_batch_instr_share": 0.806,
+ "method": "perf record -C 0 -e cycles,instructions -c 200003 over the whole run (same args); window = first..last sample in find_batch_best_scalar (+ find_batch wrapper) (5.28 s); 57929/68455 cycle and 122078/151467 instruction samples in it. Top other symbols (cycle share): 46b934 kmercounter::ZipfianTest::run 4.7 %, 46ced0 kmercounter::ZipfianTest::run 1.0 %, 46b984 kmercounter::ZipfianTest::run 0.6 %",
+ "find_batch_instr_per_find": 44.28,
+ "find_batch_instr_per_find_note": "from the steptrace: 1000000 instructions in find_batch_best_scalar, 5646 4-find steps (executions of the jcc to the loop head at +208)"
+}

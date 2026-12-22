@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/opt/DRAMHiT/tools/uiCA/src/uiCA.py", line 2601, in <module>
+    main()
+  File "/opt/DRAMHiT/tools/uiCA/src/uiCA.py", line 2592, in main
+    TP = runSimulation(disas, uArchConfig, int(args.alignmentOffset), args.initPolicy, args.noMicroFusion, args.noMacroFusion, args.simpleFrontEnd,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/DRAMHiT/tools/uiCA/src/uiCA.py", line 2204, in runSimulation
+    execution = tracestate.TraceExecution(state, instructions, stateDir)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/DRAMHiT/tools/uiCA/src/tracestate.py", line 57, in __init__
+    self.lo, self.size, n, self.data = readTrace(path)
+                                       ^^^^^^^^^^^^^^^
+  File "/opt/DRAMHiT/tools/uiCA/src/tracestate.py", line 45, in readTrace
+    with open(path, 'rb') as f:
+         ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/opt/DRAMHiT/scripts/eurosys_2026/optimize_hbm/asm_study/uica/trace/D_best_t1_f10_smtoff/D_best.trc'

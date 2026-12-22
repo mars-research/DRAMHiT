@@ -1,0 +1,5 @@
+{
+ "find_batch_cycle_share": 0.854,
+ "find_batch_instr_share": 0.824,
+ "method": "perf record -C 0 -e cycles,instructions -c 200003 over the whole run (same args); window = first..last sample in find_batch_best_scalar (+ find_batch wrapper) (3.54 s); 39037/45727 cycle and 127868/155139 instruction samples in it. Top other symbols (cycle share): 46b724 kmercounter::ZipfianTest::run 5.8 %, 46ccc0 kmercounter::ZipfianTest::run 0.7 %, 46b774 kmercounter::ZipfianTest::run 0.6 %"
+}

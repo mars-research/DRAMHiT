@@ -1,0 +1,98 @@
+### 0:t1:0 64:spin:0
+  both                       CPU0  U=35.24  req=284.0  W=335
+  both                       CPU64 U=11.58  req=0.0    W=0
+  only0                      CPU0  U=35.11  req=284.1  W=334
+  only64                     CPU64 U=8.96   req=0.0    W=0
+  both                       CPU0  U=35.09  req=283.9  W=334
+  both                       CPU64 U=12.23  req=0.0    W=0
+  only0                      CPU0  U=35.15  req=283.9  W=334
+  only64                     CPU64 U=12.04  req=0.0    W=0
+OUT cpu0 t1 pad0 300.1 Mops/s 3.3 ns/op
+OUT cpu64 spin pad0 2224.3 Mops/s 0.4 ns/op
+### 0:t1:0
+  both                       CPU0  U=35.06  req=283.3  W=334
+  both                       CPU64 U=0.00   req=0.0    W=0
+  only0                      CPU0  U=35.02  req=283.7  W=333
+  only64                     CPU64 U=0.00   req=0.0    W=0
+  both                       CPU0  U=35.04  req=283.7  W=333
+  both                       CPU64 U=0.00   req=0.0    W=0
+  only0                      CPU0  U=35.04  req=283.5  W=334
+  only64                     CPU64 U=0.00   req=0.0    W=0
+OUT cpu0 t1 pad0 302.8 Mops/s 3.3 ns/op
+### 0:t1:0 64:t1:0
+  both                       CPU0  U=17.88  req=137.3  W=352
+  both                       CPU64 U=19.06  req=137.6  W=374
+  only0                      CPU0  U=19.34  req=137.3  W=380
+  only64                     CPU64 U=18.44  req=137.6  W=362
+  both                       CPU0  U=18.38  req=137.2  W=362
+  both                       CPU64 U=19.35  req=137.6  W=380
+  only0                      CPU0  U=19.36  req=137.3  W=381
+  only64                     CPU64 U=18.17  req=137.6  W=357
+OUT cpu0 t1 pad0 156.7 Mops/s 6.4 ns/op
+OUT cpu64 t1 pad0 157.1 Mops/s 6.4 ns/op
+### 0:t0:0 64:t0:0
+  both                       CPU0  U=31.61  req=132.5  W=644
+  both                       CPU64 U=21.69  req=132.7  W=441
+  only0                      CPU0  U=32.16  req=132.4  W=656
+  only64                     CPU64 U=26.29  req=132.8  W=535
+  both                       CPU0  U=27.78  req=132.5  W=566
+  both                       CPU64 U=22.85  req=132.7  W=465
+  only0                      CPU0  U=26.75  req=132.4  W=546
+  only64                     CPU64 U=20.89  req=132.7  W=425
+OUT cpu0 t0 pad0 132.0 Mops/s 7.6 ns/op
+OUT cpu64 t0 pad0 132.3 Mops/s 7.6 ns/op
+### 0:t0:80 64:t0:80
+  both                       CPU0  U=43.86  req=51.9   W=2283
+  both                       CPU64 U=9.02   req=51.9   W=469
+  only0                      CPU0  U=30.51  req=51.9   W=1588
+  only64                     CPU64 U=8.42   req=51.9   W=438
+  both                       CPU0  U=40.43  req=51.9   W=2104
+  both                       CPU64 U=8.59   req=51.9   W=446
+  only0                      CPU0  U=44.64  req=51.9   W=2324
+  only64                     CPU64 U=7.90   req=51.9   W=411
+OUT cpu0 t0 pad80 51.6 Mops/s 19.4 ns/op
+OUT cpu64 t0 pad80 51.7 Mops/s 19.3 ns/op
+### 0:t1:80 64:t1:80
+  both                       CPU0  U=7.17   req=52.8   W=367
+  both                       CPU64 U=6.71   req=52.8   W=343
+  only0                      CPU0  U=6.63   req=52.8   W=339
+  only64                     CPU64 U=6.68   req=52.8   W=341
+  both                       CPU0  U=7.94   req=52.8   W=406
+  both                       CPU64 U=6.69   req=52.8   W=342
+  only0                      CPU0  U=6.62   req=52.8   W=338
+  only64                     CPU64 U=6.89   req=52.8   W=352
+OUT cpu0 t1 pad80 52.7 Mops/s 19.0 ns/op
+OUT cpu64 t1 pad80 52.7 Mops/s 19.0 ns/op
+### 0:t1:0 64:chase:0
+  both                       CPU0  U=34.10  req=271.8  W=339
+  both                       CPU64 U=47.23  req=6.1    W=20930
+  only0                      CPU0  U=34.02  req=271.7  W=338
+  only64                     CPU64 U=43.18  req=6.1    W=19158
+  both                       CPU0  U=34.34  req=271.7  W=341
+  both                       CPU64 U=46.03  req=6.1    W=20407
+  only0                      CPU0  U=35.09  req=272.0  W=348
+  only64                     CPU64 U=42.35  req=6.1    W=18798
+OUT cpu0 t1 pad0 273.2 Mops/s 3.7 ns/op
+OUT cpu64 chase pad0 5.9 Mops/s 168.5 ns/op
+### 0:t0:80 64:spin:0
+  both                       CPU0  U=12.86  req=84.1   W=413
+  both                       CPU64 U=26.11  req=0.1    W=0
+  only0                      CPU0  U=20.71  req=84.0   W=665
+  only64                     CPU64 U=9.49   req=0.1    W=0
+  both                       CPU0  U=13.70  req=84.0   W=440
+  both                       CPU64 U=26.85  req=0.1    W=0
+  only0                      CPU0  U=16.23  req=84.0   W=521
+  only64                     CPU64 U=34.98  req=0.1    W=0
+OUT cpu0 t0 pad80 83.7 Mops/s 11.9 ns/op
+OUT cpu64 spin pad0 1338.6 Mops/s 0.7 ns/op
+### 0:t0:80 64:chase:0
+  both                       CPU0  U=41.24  req=108.2  W=1029
+  both                       CPU64 U=4.51   req=7.3    W=1681
+  only0                      CPU0  U=32.87  req=108.3  W=819
+  only64                     CPU64 U=4.24   req=7.2    W=1579
+  both                       CPU0  U=46.01  req=108.7  W=1143
+  both                       CPU64 U=4.14   req=7.2    W=1543
+  only0                      CPU0  U=38.35  req=108.2  W=957
+  only64                     CPU64 U=17.44  req=7.2    W=6496
+OUT cpu0 t0 pad80 107.6 Mops/s 9.3 ns/op
+OUT cpu64 chase pad0 7.1 Mops/s 140.7 ns/op

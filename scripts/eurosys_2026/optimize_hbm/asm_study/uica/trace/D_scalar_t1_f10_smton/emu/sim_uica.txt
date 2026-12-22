@@ -1,0 +1,65 @@
+Execution: 1160 rounds, 200848 instructions (173.14 per round), 64404 cycles in total
+Throughput (in cycles per round, rounds 581..1159): 52.85
+
+Branches:
+   21  jnz 0x558                        executed     1160  taken  17.8%
+  361  jz 0xfffffffffffffaab            executed      206  taken  88.3%
+   48  jnz 0x4d7                        executed     1160  taken  16.5%
+   75  jnz 0x44e                        executed     1160  taken  17.8%
+  348  jnz 0x1aa                        executed      207  taken  12.6%
+  350  jmp 0xfffffffffffffbaf           executed      181  taken 100.0%
+  102  jnz 0x3c5                        executed     1160  taken  18.3%
+  170  jnz 0xfffffffffffffd49           executed     1160  taken  99.9%
+  341  jnz 0x1ba                        executed      212  taken  11.3%
+  343  jmp 0xfffffffffffffc38           executed      188  taken 100.0%
+  444  jnz 0x31                         executed       24  taken  12.5%
+  446  jmp 0xfffffffffffffa7f           executed       21  taken 100.0%
+  448  jnz 0xd                          executed       26  taken   3.8%
+  450  jmp 0xfffffffffffffa06           executed       25  taken 100.0%
+  355  jnz 0x16a                        executed      191  taken  12.6%
+  440  jnz 0x55                         executed       24  taken   4.2%
+  442  jmp 0xfffffffffffff9bd           executed       23  taken 100.0%
+  357  jmp 0xfffffffffffffb26           executed      167  taken 100.0%
+  456  jnz 0x1d1                        executed        3  taken   0.0%
+  458  jmp 0xfffffffffffffa47           executed        3  taken 100.0%
+  364  jz 0xfffffffffffffa9d            executed       24  taken  79.2%
+  367  jz 0xfffffffffffffa8d            executed        5  taken 100.0%
+  452  jnz 0x112                        executed        1  taken   0.0%
+  454  jmp 0xfffffffffffff9f2           executed        1  taken 100.0%
+  460  jnz 0x16                         executed        1  taken   0.0%
+  462  jmp 0xfffffffffffff965           executed        1  taken 100.0%
+  171  jmp 0x747                        executed        1  taken 100.0%
+
+Memory model (579 rounds in the measured window):
+  ld_FB                       6.850 per round
+  ld_L1                      37.150 per round
+  ld_L2                       1.000 per round
+  ld_SB                       0.005 per round
+  pft0_L2                     4.000 per round
+  pft2_MEM                    1.822 per round
+  pft2_MEM*                   2.178 per round
+  LBFull_frac                  0.00 of cycles
+  RBFull_frac                  0.46 of cycles
+  RSFull_frac                  0.00 of cycles
+  SBFull_frac                  0.00 of cycles
+  U                           25.50 cycles (average)
+  W                          338.42 cycles (average)
+  blocked_mean                 0.00 cycles (average)
+  disp_inv                     0.08 cycles (average)
+  disp_inv_lag                 1.32 cycles (average)
+  fb_free_no_waiter            0.39 cycles (average)
+  fb_free_replay_in_transit     0.00 cycles (average)
+  fb_free_waiters_blocked      0.00 cycles (average)
+  fb_full_frac                 0.61 of cycles
+  fb_mean                     15.37 cycles (average)
+  fb_mean_direct              12.98 cycles (average)
+  fb_mean_replay               2.39 cycles (average)
+  fb_sig_frac                  0.61 of cycles
+  fb_sig_periods_per_cycle     0.07 cycles (average)
+  fb_wait_frac                 0.00 of cycles
+  grant_oldest                 0.90 cycles (average)
+  grant_rank_mean              0.26 cycles (average)
+  ld_H                        22.00 cycles (average)
+  ld_H_d                      22.00 cycles (average)
+  ld_H_o                      22.00 cycles (average)
+  ld_k                        39.73 cycles (average)
