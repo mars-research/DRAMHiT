@@ -11,7 +11,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 SRC=/opt/DRAMHiT
-V="${1:?variant}"; SUF="${2:-}"
+V="${1:?variant}"; SUF="${2:-}"; FN=find_batch  # FN = function whose asm is extracted
 OUT="$HERE/builds/$V$SUF"; BUILD="$OUT/build"
 export NIX_CFLAGS_COMPILE="${NIX_CFLAGS_COMPILE//-march=native/}"
 
@@ -46,7 +46,14 @@ case "$V" in
   D_pusht0k) ARGS=("${DEEP[@]}" "-DCMAKE_CXX_FLAGS=-DDEEP_PUSH_T0_KEEP") ;;  # push prefetcht0 (DRAM -> L1), pop-time prefetcht0 kept
   D_readable) ARGS=("${DEEP[@]}" "-DCMAKE_CXX_FLAGS=-DDEEP_FIND_READABLE") ;;  # D_best written out readably (find_batch_d_best)
   D_rptr)    ARGS=("${DEEP[@]}" "-DCMAKE_CXX_FLAGS=-DDEEP_FIND_READABLE") ;;  # = D_readable since master 8d4fbcbc: find_batch_d_best with the ring as pointers
+  D_lring)   ARGS=("${DEEP[@]}" "-DCMAKE_CXX_FLAGS=-DDEEP_FIND_LEAN") ;;      # D_best, ring mapped twice: no per-find wrap (find_batch_d_lean)
+  D_lean)    ARGS=("${DEEP[@]}" "-DCMAKE_CXX_FLAGS=-DDEEP_FIND_LEAN -DDEEP_HASH_X8") ;;  # D_lring + bucket index from hash bits 1.. (scaled address, no shl)
   D_res512)  ARGS=("${DEEP[@]}" -DDEEP_FIND_RES128=OFF) ;;          # 64 B result assembly (PLAN: 128-bit store)
+  D_scalar)  ARGS=("${DEEP[@]}" -DDEEP_FIND_SCALAR=ON); FN=find_batch_best_scalar ;;  # D_best with scalar loads/compares/stores (no AVX in the loop)
+  D_vcmp)    ARGS=("${DEEP[@]}" -DDEEP_FIND_SCALAR_VCMP=ON); FN=find_batch_best_scalar ;;  # D_scalar with the bucket compare in AVX-512 (zmm load + vpcmpuq)
+  D_cmov)    ARGS=("${DEEP[@]}" -DDEEP_FIND_SCALAR_CMOV=ON); FN=find_batch_best_scalar ;;  # D_scalar with a branch-free cmov slot select (no AVX)
+  D_cmov4)   ARGS=("${DEEP[@]}" -DDEEP_FIND_SCALAR_CMOV=ON "-DCMAKE_CXX_FLAGS=-DDEEP_CMOV_SENTINEL"); FN=find_batch_best_scalar ;;  # D_cmov, 4-slot cmov chain from a sentinel (compares done once)
+  D_lp)      ARGS=("${DEEP[@]}" -DDEEP_FIND_LP=ON); FN=find_batch_best_scalar ;;  # no buckets: 16 B slots, walk to the line end, crc32 reprobe (scalar find + insert)
   *) echo "unknown variant $V" >&2; exit 2 ;;
 esac
 
@@ -89,8 +96,8 @@ done
 
 cp "$BUILD/dramhit" "$OUT/dramhit"
 nm -S "$OUT/dramhit" > "$OUT/syms.txt"
-SYM=$(c++filt < "$OUT/syms.txt" | grep -E "CASHashTable<.*>::find_batch\(std::span<kmercounter::FindArgument" | grep -v "\.cold" | awk 'NR==1 {print $1}')
-[[ -n $SYM ]] || die "no find_batch(span<FindArgument>)"
+SYM=$(c++filt < "$OUT/syms.txt" | grep -E "CASHashTable<.*>::$FN\(std::span<kmercounter::FindArgument" | grep -v "\.cold" | awk 'NR==1 {print $1}')
+[[ -n $SYM ]] || die "no $FN(span<FindArgument>)"
 START=$((16#$SYM)); SIZE=$(awk -v a="$SYM" '$1==a && !n++ {print $2}' "$OUT/syms.txt")
 objdump -d --no-show-raw-insn -M intel --start-address=$START --stop-address=$((START + 16#$SIZE)) "$OUT/dramhit" \
   | sed -n '/>:$/,$p' > "$OUT/find_batch.S"
@@ -99,3 +106,4 @@ CXXV=$(awk '{print $1}' <<<"$CMD"); "$CXXV" --version | head -1 > "$OUT/compiler
 md5sum "$OUT/dramhit" > "$OUT/md5.txt"
 printf "OK %-12s %-10s %4d instr in find_batch  (%s)\n" "$V$SUF" "${CXX_SET:-default}" \
   "$(grep -cE '^ +[0-9a-f]+:' "$OUT/find_batch.S")" "$(cat "$OUT/compiler.txt")"
+echo "$FN 0x$SYM 0x$SIZE" > "$OUT/fn.txt"

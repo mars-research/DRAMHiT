@@ -37,6 +37,7 @@ endfunction()
 add_dramhit_test(aggregation_test)
 add_dramhit_test(hashmap_test)
 add_dramhit_test(types_test)
+add_dramhit_test(find_batch_test)
 
 subdirs(input_reader)
 subdirs(utils)
